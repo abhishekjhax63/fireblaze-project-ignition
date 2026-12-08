@@ -92,7 +92,7 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
           temporalDistortion={0.05}
           attenuationColor="#ffb16b"
           attenuationDistance={1.4}
-          color="#fff5ec"
+          color="#F8F9FC"
           side={DoubleSide}
         />
       ) : (
@@ -101,7 +101,7 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
           thickness={0.8}
           ior={1.44}
           roughness={0.08}
-          color="#fff5ec"
+          color="#F8F9FC"
           attenuationColor="#ffb16b"
           attenuationDistance={1.4}
           side={DoubleSide}
@@ -116,7 +116,7 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
       {/* polished rim */}
       <mesh position={[0, 0.6, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.8, 0.026, 14, 64]} />
-        <meshStandardMaterial color="#fff5ec" metalness={0.3} roughness={0.1} />
+        <meshStandardMaterial color="#F8F9FC" metalness={0.3} roughness={0.1} />
       </mesh>
       {/* white ceramic core seated inside the cup */}
       <mesh position={[0, 0.22, 0]} scale={[0.86, 0.9, 0.86]}>
@@ -142,13 +142,13 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
       <group ref={handleL} position={[-0.74, 0.5, 0]}>
         <mesh rotation={[0, 0, 0]}>
           <torusGeometry args={[0.34, 0.045, 16, 40, Math.PI * 1.35]} />
-          <meshStandardMaterial color="#fff5ec" metalness={0.1} roughness={0.12} />
+          <meshStandardMaterial color="#F8F9FC" metalness={0.1} roughness={0.12} />
         </mesh>
       </group>
       <group ref={handleR} position={[0.74, 0.5, 0]}>
         <mesh>
           <torusGeometry args={[0.34, 0.045, 16, 40, Math.PI * 1.35]} />
-          <meshStandardMaterial color="#fff5ec" metalness={0.1} roughness={0.12} />
+          <meshStandardMaterial color="#F8F9FC" metalness={0.1} roughness={0.12} />
         </mesh>
       </group>
 
@@ -184,7 +184,7 @@ function Sculpture({ ring }: { ring: number }) {
   return (
     <group position={[0, -0.1, 0]}>
       <ambientLight intensity={0.35} />
-      <spotLight position={[4, 6, 4]} angle={0.5} penumbra={1} intensity={2.4} color="#fff5ec" />
+      <spotLight position={[4, 6, 4]} angle={0.5} penumbra={1} intensity={2.4} color="#F8F9FC" />
       <spotLight position={[-4, 2, -3]} angle={0.6} penumbra={1} intensity={1.4} color="#ff9d4d" />
       <pointLight position={[0, 0.4, 1.5]} intensity={2} color="#ff8128" distance={6} />
 
@@ -197,7 +197,7 @@ function Sculpture({ ring }: { ring: number }) {
       <Stage ring={ring} />
 
       <Environment resolution={128}>
-        <Lightformer intensity={2.2} position={[0, 3, 2]} scale={[6, 3, 1]} color="#fff5ec" />
+        <Lightformer intensity={2.2} position={[0, 3, 2]} scale={[6, 3, 1]} color="#F8F9FC" />
         <Lightformer intensity={1.1} position={[-4, 0, 2]} scale={[4, 4, 1]} color="#ffb16b" />
         <Lightformer intensity={0.9} position={[4, 0, 2]} scale={[4, 4, 1]} color="#ff8128" />
         <Lightformer intensity={0.7} position={[0, -3, 1]} scale={[6, 3, 1]} color="#ff8128" />

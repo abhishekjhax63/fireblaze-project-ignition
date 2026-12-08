@@ -8,7 +8,7 @@ export default function NotFound() {
     <div className="grid min-h-[70vh] place-items-center py-16">
       <div className="flex max-w-md flex-col items-center text-center">
         <div className="relative">
-          <div className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(255,129,40,.35),transparent_70%)] blur-2xl" />
+          <div className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(255,121,31,.35),transparent_70%)] blur-2xl" />
           <FireblazeMark size={72} active={['Learn']} />
         </div>
         <div className="mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-accent">

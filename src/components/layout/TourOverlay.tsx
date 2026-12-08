@@ -28,7 +28,7 @@ export function TourOverlay() {
           className="fixed inset-x-3 bottom-24 z-[80] mx-auto max-w-lg lg:bottom-6"
         >
           <div className="glass-strong edge-light flex items-center gap-3 rounded-3xl p-3 pl-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
               <Compass size={18} />
             </span>
             <div className="min-w-0 flex-1">

@@ -65,7 +65,7 @@ export default function HackathonDetail() {
 
       {/* banner */}
       <GlassCard strong className="relative overflow-hidden p-6 sm:p-8">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_10%_-20%,rgba(255,129,40,.28),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_10%_-20%,rgba(255,121,31,.28),transparent_60%)]" />
         <div className="relative">
           <div className="flex flex-wrap items-center gap-2">
             <Chip tone="blaze">{hackathon.season}</Chip>
@@ -140,7 +140,7 @@ export default function HackathonDetail() {
               {hackathon.timeline.map((step, i) => (
                 <li key={step.label} className="flex gap-4">
                   <div className="flex flex-col items-center">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[linear-gradient(180deg,#FFB16B,#E85D16)] font-mono text-[11px] font-bold text-[#1a0d02]">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[linear-gradient(180deg,#FFC28A,#FF4500)] font-mono text-[11px] font-bold text-[#1a0d02]">
                       {i + 1}
                     </span>
                     {i < hackathon.timeline.length - 1 && (
@@ -261,7 +261,7 @@ export default function HackathonDetail() {
                       key={`${m}-${i}`}
                       className="flex items-center gap-3 rounded-2xl border border-[var(--hairline)] px-3 py-2.5"
                     >
-                      <span className="grid h-8 w-8 place-items-center rounded-full bg-[linear-gradient(140deg,#FF8128,#E85D16)] text-[12px] font-bold text-[#1a0d02]">
+                      <span className="grid h-8 w-8 place-items-center rounded-full bg-[linear-gradient(140deg,#FF791F,#FF4500)] text-[12px] font-bold text-[#1a0d02]">
                         {m.slice(0, 1).toUpperCase()}
                       </span>
                       <span className="flex-1 truncate text-[13px] font-semibold text-1">{m}</span>
@@ -276,7 +276,7 @@ export default function HackathonDetail() {
                           onClick={() =>
                             setTeam((t) => (t ? { ...t, members: t.members.filter((_, k) => k !== i) } : t))
                           }
-                          className="grid h-7 w-7 place-items-center rounded-full text-3 transition-colors hover:text-[#ff8a7a]"
+                          className="grid h-7 w-7 place-items-center rounded-full text-3 transition-colors hover:text-[#ff6b52]"
                         >
                           <UserMinus size={13} />
                         </button>
@@ -375,7 +375,7 @@ export default function HackathonDetail() {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-[rgba(255,129,40,.3)] bg-[rgba(255,129,40,.08)] p-4"
+                  className="rounded-2xl border border-[rgba(255,121,31,.3)] bg-[rgba(255,121,31,.08)] p-4"
                 >
                   <div className="flex items-center gap-2 text-[13px] font-semibold text-1">
                     <Rocket size={15} className="text-accent" />

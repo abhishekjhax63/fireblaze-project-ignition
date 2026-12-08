@@ -67,7 +67,7 @@ function Core({ state }: { state: AIState }) {
             position={[p[0], p[1], p[2]]}
           >
             <meshPhysicalMaterial
-              color="#fff5ec"
+              color="#F8F9FC"
               metalness={0.4}
               roughness={0.14}
               clearcoat={1}

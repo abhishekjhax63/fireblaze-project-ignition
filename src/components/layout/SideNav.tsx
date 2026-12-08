@@ -43,7 +43,7 @@ export function SideNav() {
             FIREBLAZE
           </span>
           <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.28em] text-3">
-            Ignite the future
+            Learning OS
           </span>
         </span>
       </NavLink>
@@ -73,7 +73,7 @@ export function SideNav() {
                     {({ isActive }) => (
                       <>
                         {isActive && (
-                          <span className="absolute inset-0 -z-10 rounded-xl bg-[linear-gradient(90deg,rgba(255,129,40,.18),rgba(255,129,40,.04))] ring-1 ring-inset ring-[rgba(255,129,40,.28)]" />
+                          <span className="absolute inset-0 -z-10 rounded-xl bg-[linear-gradient(90deg,rgba(255,121,31,.18),rgba(255,121,31,.04))] ring-1 ring-inset ring-[rgba(255,121,31,.28)]" />
                         )}
                         <Icon
                           size={17}

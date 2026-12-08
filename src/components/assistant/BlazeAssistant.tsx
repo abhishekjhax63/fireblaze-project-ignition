@@ -81,7 +81,7 @@ export function BlazeAssistant() {
         aria-label={open ? 'Close BLAZE assistant' : 'Open BLAZE assistant'}
         className={cn(
           'glass-strong edge-light fixed bottom-24 right-4 z-[70] grid h-14 w-14 place-items-center rounded-2xl text-accent transition-transform hover:scale-105 lg:bottom-6',
-          'shadow-[0_18px_40px_-16px_rgba(255,129,40,.75)]',
+          'shadow-[0_18px_40px_-16px_rgba(255,121,31,.75)]',
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -112,7 +112,7 @@ export function BlazeAssistant() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(16,16,16,.55))] px-4 pb-3 pt-8">
                 <div className="flex items-center justify-between">
                   <span className="font-display text-[14px] font-bold tracking-[0.14em] text-1">BLAZE</span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#ffb16b]">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#ffc28a]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                     {state}
                   </span>
@@ -128,7 +128,7 @@ export function BlazeAssistant() {
                   className={cn(
                     'max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[12.5px] leading-relaxed',
                     m.role === 'user'
-                      ? 'self-end bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]'
+                      ? 'self-end bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]'
                       : 'self-start border border-[var(--hairline)] bg-[var(--glass-bg)] text-2',
                   )}
                 >
@@ -156,7 +156,7 @@ export function BlazeAssistant() {
                 <button
                   key={q}
                   onClick={() => send(q)}
-                  className="shrink-0 rounded-full border border-[var(--hairline-strong)] px-3 py-1.5 text-[11.5px] text-2 transition-colors hover:border-[rgba(255,129,40,.4)] hover:text-1"
+                  className="shrink-0 rounded-full border border-[var(--hairline-strong)] px-3 py-1.5 text-[11.5px] text-2 transition-colors hover:border-[rgba(255,121,31,.4)] hover:text-1"
                 >
                   {q}
                 </button>
@@ -171,7 +171,7 @@ export function BlazeAssistant() {
                 onKeyDown={(e) => e.key === 'Enter' && send(draft)}
                 placeholder="Ask BLAZE anything…"
                 aria-label="Message BLAZE"
-                className="h-10 flex-1 rounded-xl border border-[var(--hairline)] bg-[var(--glass-bg)] px-3 text-[13px] text-1 outline-none placeholder:text-3 focus:border-[rgba(255,129,40,.5)]"
+                className="h-10 flex-1 rounded-xl border border-[var(--hairline)] bg-[var(--glass-bg)] px-3 text-[13px] text-1 outline-none placeholder:text-3 focus:border-[rgba(255,121,31,.5)]"
               />
               <GlassButton size="sm" iconLeft={<Send size={14} />} disabled={!draft.trim()} onClick={() => send(draft)}>
                 Send

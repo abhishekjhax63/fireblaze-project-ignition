@@ -30,11 +30,11 @@ const sizes: Record<Size, string> = {
    metallic rim, and a moving light sweep. */
 const variants: Record<Variant, string> = {
   primary:
-    'text-[#2a1405] bg-[linear-gradient(180deg,#FFD9B3_0%,#FF9E4A_34%,#FF8128_62%,#E85D16_100%)] ' +
-    'shadow-[0_1px_0_rgba(255,255,255,.65)_inset,0_-3px_8px_rgba(150,60,0,.45)_inset,0_10px_26px_-10px_rgba(255,129,40,.9),0_2px_6px_-2px_rgba(0,0,0,.4)] ' +
-    'hover:brightness-[1.05]',
+    'text-[#1a0d02] bg-[linear-gradient(180deg,#FFC28A_0%,#FF791F_40%,#FF4500_100%)] ' +
+    'shadow-[0_1px_0_rgba(255,255,255,.6)_inset,0_-3px_9px_rgba(120,40,0,.55)_inset,0_12px_30px_-12px_rgba(255,69,0,.85),0_2px_6px_-2px_rgba(0,0,0,.55)] ' +
+    'hover:brightness-[1.06]',
   secondary:
-    'text-1 glass edge-light hover:border-[rgba(255,129,40,.4)] hover:shadow-[0_0_0_1px_rgba(255,129,40,.25)_inset,0_16px_36px_-18px_var(--glow)]',
+    'text-1 glass edge-light hover:border-[rgba(255,121,31,.4)] hover:shadow-[0_0_0_1px_rgba(255,121,31,.25)_inset,0_16px_36px_-18px_var(--glow)]',
   ghost: 'text-2 hover:text-1 border-transparent hover:bg-[var(--glass-bg)]',
   destructive:
     'text-[#2a0a0a] bg-[linear-gradient(180deg,#ffb0a2,#e5484d_58%,#c62828)] shadow-[0_1px_0_rgba(255,255,255,.45)_inset,0_-2px_6px_rgba(120,0,0,.4)_inset,0_14px_30px_-14px_rgba(229,72,77,.75)]',

@@ -74,11 +74,11 @@ export default function Presentation() {
     <div className="flex flex-col gap-9 pt-2">
       {/* hero */}
       <GlassCard strong className="relative overflow-hidden p-6 sm:p-9">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_-15%,rgba(255,129,40,.28),transparent_62%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_-15%,rgba(255,121,31,.28),transparent_62%)]" />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,129,40,.35)] bg-[rgba(255,129,40,.1)] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#ffb16b]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,121,31,.35)] bg-[rgba(255,121,31,.1)] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#ffc28a]">
                 <PresentationIcon size={12} /> Executive case study
               </span>
               <SampleBadge label="Independent concept" />
@@ -127,7 +127,7 @@ export default function Presentation() {
                 transition={{ delay: i * 0.05, duration: 0.4 }}
               >
                 <GlassCard className="flex h-full gap-4 p-5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
                     <Icon size={19} />
                   </span>
                   <div>

@@ -14,12 +14,13 @@ export const BRAND = {
 } as const
 
 export const COLORS = {
-  blaze: '#FF8128',
-  ember: '#E85D16',
-  gold: '#FFB16B',
-  obsidian: '#101010',
-  carbon: '#171717',
-  crystal: '#FFF5EC',
+  blaze: '#FF791F',
+  ember: '#FF4500',
+  crystal: '#FFC28A',
+  obsidian: '#09090B',
+  surface: '#18181D',
+  surface2: '#222228',
+  platinum: '#F8F9FC',
 } as const
 
 /* ------------------------------------------------------------
@@ -59,10 +60,10 @@ export const JOURNEY = ['Learn', 'Build', 'Compete', 'Connect', 'Grow'] as const
 export const LEVELS = [
   { name: 'Spark', tone: '#C08A5A', material: 'Bronze', min: 0 },
   { name: 'Ember', tone: '#D7D2CC', material: 'Brushed metal', min: 500 },
-  { name: 'Flame', tone: '#FF8128', material: 'Orange crystal', min: 1500 },
-  { name: 'Blaze', tone: '#FFB16B', material: 'Liquid gold', min: 3500 },
+  { name: 'Flame', tone: '#FF791F', material: 'Orange crystal', min: 1500 },
+  { name: 'Blaze', tone: '#FFC28A', material: 'Crystal gold', min: 3500 },
   { name: 'Inferno', tone: '#B9C2CC', material: 'Polished titanium', min: 6500 },
-  { name: 'Fireblaze Elite', tone: '#101010', material: 'Illuminated obsidian', min: 11000 },
+  { name: 'Fireblaze Elite', tone: '#FF4500', material: 'Molten obsidian', min: 11000 },
 ] as const
 
 /* ------------------------------------------------------------

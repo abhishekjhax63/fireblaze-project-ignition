@@ -18,7 +18,7 @@ export function Field({
     <label className={cn('flex flex-col gap-1.5', className)}>
       <span className="flex items-center gap-1 text-[12px] font-semibold text-2">
         {label}
-        {required && <span className="text-[#ff8128]">*</span>}
+        {required && <span className="text-[#ff791f]">*</span>}
       </span>
       {children}
       {hint && <span className="text-[11px] text-3">{hint}</span>}
@@ -27,7 +27,7 @@ export function Field({
 }
 
 const base =
-  'w-full rounded-2xl border border-[var(--hairline)] bg-[var(--glass-bg)] px-3.5 py-2.5 text-[13.5px] text-1 outline-none transition-colors placeholder:text-3 focus:border-[rgba(255,129,40,.55)] focus:bg-[var(--glass-bg-2)]'
+  'w-full rounded-2xl border border-[var(--hairline)] bg-[var(--glass-bg)] px-3.5 py-2.5 text-[13.5px] text-1 outline-none transition-colors placeholder:text-3 focus:border-[rgba(255,121,31,.55)] focus:bg-[var(--glass-bg-2)]'
 
 export function TextInput({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(base, 'h-11', className)} {...rest} />
@@ -76,7 +76,7 @@ export function Toggle({
         className={cn(
           'relative mt-0.5 h-6 w-11 shrink-0 rounded-full border transition-colors duration-300',
           checked
-            ? 'border-[rgba(255,129,40,.5)] bg-[linear-gradient(90deg,#E85D16,#FF8128)]'
+            ? 'border-[rgba(255,121,31,.5)] bg-[linear-gradient(90deg,#FF4500,#FF791F)]'
             : 'border-[var(--hairline-strong)] bg-[var(--hairline)]',
         )}
       >
@@ -114,7 +114,7 @@ export function Checkbox({
         className={cn(
           'grid h-5 w-5 place-items-center rounded-md border transition-colors',
           checked
-            ? 'border-[#ff8128] bg-[#ff8128] text-[#1a0d02]'
+            ? 'border-[#ff791f] bg-[#ff791f] text-[#1a0d02]'
             : 'border-[var(--hairline-strong)] bg-[var(--glass-bg)]',
         )}
       >

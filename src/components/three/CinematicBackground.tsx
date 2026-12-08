@@ -17,15 +17,15 @@ type Mood = {
 }
 
 const MOODS: Record<string, Mood> = {
-  learn: { key: 'learn', glow: 'rgba(255,129,40,.20)', glow2: 'rgba(255,177,107,.10)', beam: 'rgba(255,150,60,.16)', warmth: 1 },
-  compete: { key: 'compete', glow: 'rgba(255,160,40,.22)', glow2: 'rgba(232,93,22,.12)', beam: 'rgba(255,175,60,.20)', warmth: 1.05 },
-  arena: { key: 'arena', glow: 'rgba(255,180,60,.24)', glow2: 'rgba(232,93,22,.16)', beam: 'rgba(255,190,80,.24)', warmth: 1.1 },
-  community: { key: 'community', glow: 'rgba(255,129,40,.15)', glow2: 'rgba(255,177,107,.09)', beam: 'rgba(255,150,60,.12)', warmth: 0.95 },
-  achievements: { key: 'achievements', glow: 'rgba(255,177,107,.22)', glow2: 'rgba(255,129,40,.10)', beam: 'rgba(255,200,130,.18)', warmth: 1.1 },
-  campusx: { key: 'campusx', glow: 'rgba(255,129,40,.18)', glow2: 'rgba(255,245,236,.07)', beam: 'rgba(255,170,90,.16)', warmth: 1 },
-  career: { key: 'career', glow: 'rgba(255,129,40,.14)', glow2: 'rgba(232,93,22,.08)', beam: 'rgba(255,150,60,.12)', warmth: 0.9 },
-  presentation: { key: 'presentation', glow: 'rgba(255,177,107,.24)', glow2: 'rgba(255,129,40,.12)', beam: 'rgba(255,190,120,.2)', warmth: 1.1 },
-  default: { key: 'default', glow: 'rgba(255,129,40,.18)', glow2: 'rgba(255,177,107,.08)', beam: 'rgba(255,150,60,.14)', warmth: 1 },
+  learn: { key: 'learn', glow: 'rgba(255,121,31,.16)', glow2: 'rgba(255,69,0,.07)', beam: 'rgba(255,140,60,.11)', warmth: 1 },
+  compete: { key: 'compete', glow: 'rgba(255,121,31,.18)', glow2: 'rgba(255,69,0,.09)', beam: 'rgba(255,150,60,.14)', warmth: 1.05 },
+  arena: { key: 'arena', glow: 'rgba(255,140,50,.20)', glow2: 'rgba(255,69,0,.12)', beam: 'rgba(255,160,70,.17)', warmth: 1.1 },
+  community: { key: 'community', glow: 'rgba(255,121,31,.12)', glow2: 'rgba(255,69,0,.06)', beam: 'rgba(255,140,60,.09)', warmth: 0.95 },
+  achievements: { key: 'achievements', glow: 'rgba(255,194,138,.16)', glow2: 'rgba(255,121,31,.07)', beam: 'rgba(255,140,60,.13)', warmth: 1.1 },
+  campusx: { key: 'campusx', glow: 'rgba(255,121,31,.14)', glow2: 'rgba(255,104,20,.06)', beam: 'rgba(255,150,80,.11)', warmth: 1 },
+  career: { key: 'career', glow: 'rgba(255,121,31,.11)', glow2: 'rgba(255,69,0,.06)', beam: 'rgba(255,140,60,.09)', warmth: 0.9 },
+  presentation: { key: 'presentation', glow: 'rgba(255,194,138,.17)', glow2: 'rgba(255,121,31,.09)', beam: 'rgba(255,140,60,.14)', warmth: 1.1 },
+  default: { key: 'default', glow: 'rgba(255,121,31,.14)', glow2: 'rgba(255,69,0,.06)', beam: 'rgba(255,140,60,.10)', warmth: 1 },
 }
 
 function moodFor(path: string): Mood {
@@ -122,13 +122,12 @@ export function CinematicBackground() {
           top: spotY,
           translateX: '-50%',
           translateY: '-50%',
-          background: 'radial-gradient(circle, rgba(255,129,40,.18), transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255,121,31,.13), transparent 70%)',
         }}
       />
 
-      {/* fine grid + warm vignette */}
-      <div className="absolute inset-0 grid-bg opacity-50" />
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_55%,rgba(122,62,22,.06)_100%)]" />
+      {/* obsidian vignette — deepens the edges without a grid */}
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_48%,rgba(0,0,0,.62)_100%)]" />
     </div>
   )
 }

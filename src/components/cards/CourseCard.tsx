@@ -15,22 +15,22 @@ export function CourseArt({ category, className }: { category: string; className
         'relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--hairline)]',
         className,
       )}
-      style={{ background: 'radial-gradient(120% 120% at 20% 0%, rgba(255,129,40,.22), rgba(120,62,22,.06))' }}
+      style={{ background: 'radial-gradient(120% 120% at 20% 0%, rgba(255,121,31,.22), rgba(9,9,11,.4))' }}
       aria-hidden
     >
       <svg viewBox="0 0 320 200" className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="art-c" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFB16B" />
-            <stop offset="100%" stopColor="#E85D16" />
+            <stop offset="0%" stopColor="#FFC28A" />
+            <stop offset="100%" stopColor="#FF4500" />
           </linearGradient>
           <linearGradient id="art-w" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fffdfa" />
-            <stop offset="100%" stopColor="#ffd9b3" />
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#ffc28a" />
           </linearGradient>
           <radialGradient id="art-halo">
-            <stop offset="0%" stopColor="rgba(255,129,40,.65)" />
-            <stop offset="100%" stopColor="rgba(255,129,40,0)" />
+            <stop offset="0%" stopColor="rgba(255,121,31,.65)" />
+            <stop offset="100%" stopColor="rgba(255,121,31,0)" />
           </radialGradient>
         </defs>
         <circle cx="160" cy="100" r="86" fill="url(#art-halo)" />
@@ -39,12 +39,12 @@ export function CourseArt({ category, className }: { category: string; className
           <g>
             <rect x="66" y="42" width="188" height="116" rx="12" fill="url(#art-w)" stroke="url(#art-c)" strokeWidth="2" />
             <rect x="66" y="42" width="188" height="24" rx="12" fill="url(#art-c)" opacity=".9" />
-            <circle cx="82" cy="54" r="3.4" fill="#fff5ec" />
-            <circle cx="94" cy="54" r="3.4" fill="#fff5ec" opacity=".7" />
-            <rect x="84" y="80" width="86" height="9" rx="4.5" fill="#E85D16" opacity=".55" />
-            <rect x="84" y="97" width="132" height="9" rx="4.5" fill="#FF8128" opacity=".4" />
-            <rect x="84" y="114" width="104" height="9" rx="4.5" fill="#FFB16B" opacity=".5" />
-            <rect x="84" y="131" width="64" height="9" rx="4.5" fill="#E85D16" opacity=".35" />
+            <circle cx="82" cy="54" r="3.4" fill="#F8F9FC" />
+            <circle cx="94" cy="54" r="3.4" fill="#F8F9FC" opacity=".7" />
+            <rect x="84" y="80" width="86" height="9" rx="4.5" fill="#FF4500" opacity=".55" />
+            <rect x="84" y="97" width="132" height="9" rx="4.5" fill="#FF791F" opacity=".4" />
+            <rect x="84" y="114" width="104" height="9" rx="4.5" fill="#FFC28A" opacity=".5" />
+            <rect x="84" y="131" width="64" height="9" rx="4.5" fill="#FF4500" opacity=".35" />
           </g>
         )}
 
@@ -54,8 +54,8 @@ export function CourseArt({ category, className }: { category: string; className
             <rect x="118" y="96" width="20" height="58" rx="5" fill="url(#art-c)" />
             <rect x="148" y="72" width="20" height="82" rx="5" fill="url(#art-c)" opacity=".9" />
             <rect x="178" y="52" width="20" height="102" rx="5" fill="url(#art-c)" opacity=".75" />
-            <path d="M96 118 L128 92 L158 66 L190 44" fill="none" stroke="#fff5ec" strokeWidth="3" strokeLinecap="round" opacity=".85" />
-            <circle cx="190" cy="44" r="6" fill="#fff5ec" />
+            <path d="M96 118 L128 92 L158 66 L190 44" fill="none" stroke="#F8F9FC" strokeWidth="3" strokeLinecap="round" opacity=".85" />
+            <circle cx="190" cy="44" r="6" fill="#F8F9FC" />
           </g>
         )}
 
@@ -67,18 +67,18 @@ export function CourseArt({ category, className }: { category: string; className
               const rad = (a * Math.PI) / 180
               const x = 160 + Math.cos(rad) * 46
               const y = 100 + Math.sin(rad) * 46
-              return <circle key={a} cx={x} cy={y} r="5.5" fill="#FF8128" />
+              return <circle key={a} cx={x} cy={y} r="5.5" fill="#FF791F" />
             })}
-            <path d="M160 76 L160 124 M136 100 L184 100" stroke="#E85D16" strokeWidth="2" opacity=".6" />
+            <path d="M160 76 L160 124 M136 100 L184 100" stroke="#FF4500" strokeWidth="2" opacity=".6" />
           </g>
         )}
 
         {category === 'Python' && (
           <g transform="translate(160 100)">
             <path d="M-30 -30 q0 -22 22 -22 h16 q22 0 22 22 v22 q0 14 -14 14 h-32 q-14 0 -14 14 z" fill="url(#art-c)" />
-            <circle cx="-12" cy="-24" r="4" fill="#fff5ec" />
+            <circle cx="-12" cy="-24" r="4" fill="#F8F9FC" />
             <path d="M30 30 q0 22 -22 22 h-16 q-22 0 -22 -22 v-22 q0 -14 14 -14 h32 q14 0 14 -14 z" fill="url(#art-w)" stroke="url(#art-c)" strokeWidth="2" />
-            <circle cx="12" cy="24" r="4" fill="#E85D16" />
+            <circle cx="12" cy="24" r="4" fill="#FF4500" />
           </g>
         )}
 
@@ -90,8 +90,8 @@ export function CourseArt({ category, className }: { category: string; className
               stroke="url(#art-c)"
               strokeWidth="2.4"
             />
-            <rect x="120" y="86" width="80" height="10" rx="5" fill="#FF8128" opacity=".35" />
-            <rect x="132" y="104" width="56" height="10" rx="5" fill="#E85D16" opacity=".3" />
+            <rect x="120" y="86" width="80" height="10" rx="5" fill="#FF791F" opacity=".35" />
+            <rect x="132" y="104" width="56" height="10" rx="5" fill="#FF4500" opacity=".3" />
           </g>
         )}
 
@@ -100,11 +100,11 @@ export function CourseArt({ category, className }: { category: string; className
         ) && (
           <g>
             <circle cx="160" cy="100" r="52" fill="url(#art-w)" stroke="url(#art-c)" strokeWidth="2.4" />
-            <path d="M160 74 l0 52 M134 100 l52 0" stroke="#FF8128" strokeWidth="3" strokeLinecap="round" />
+            <path d="M160 74 l0 52 M134 100 l52 0" stroke="#FF791F" strokeWidth="3" strokeLinecap="round" />
           </g>
         )}
       </svg>
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(122,62,22,.10))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(9,9,11,.45))]" />
     </div>
   )
 }

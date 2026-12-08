@@ -4,15 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        /* FIREBLAZE OS — one permanent warm-ivory palette (spec §2) */
-        blaze: '#FF8126',
-        ember: '#F45116',
-        amber: '#FFB16B',
-        ink: '#211C19',
-        muted: '#786B62',
-        ivory: '#FFF6ED',
-        surface: '#FFFFFF',
-        glass: '#FFE3CC',
+        /* FIREBLAZE — PROJECT INFERNO: one permanent obsidian palette */
+        blaze: '#FF791F',
+        ember: '#FF4500',
+        crystal: '#FFC28A',
+        obsidian: '#09090B',
+        surface: '#18181D',
+        surface2: '#222228',
+        platinum: '#F8F9FC',
+        muted: '#A1A1AA',
+        faint: '#71717A',
       },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'Sora', 'system-ui', 'sans-serif'],
@@ -46,6 +47,11 @@ export default {
         'spin-slow': {
           to: { transform: 'rotate(360deg)' },
         },
+        'flame-flicker': {
+          '0%, 100%': { transform: 'scaleY(1) translateY(0)', opacity: '1' },
+          '35%': { transform: 'scaleY(1.08) translateY(-1px)', opacity: '0.94' },
+          '70%': { transform: 'scaleY(0.95) translateY(1px)', opacity: '1' },
+        },
       },
       animation: {
         'pulse-glow': 'pulse-glow 3.2s ease-in-out infinite',
@@ -53,6 +59,7 @@ export default {
         'float-slow': 'float-slow 6s ease-in-out infinite',
         'rise-in': 'rise-in 0.5s cubic-bezier(0.22,1,0.36,1) both',
         'spin-slow': 'spin-slow 22s linear infinite',
+        'flame-flicker': 'flame-flicker 2.6s ease-in-out infinite',
       },
     },
   },

@@ -68,7 +68,7 @@ export function ContextRail() {
                   className={
                     'grid h-8 w-full place-items-center rounded-lg text-[10px] font-bold ' +
                     (isToday
-                      ? 'bg-[linear-gradient(180deg,#FFD9B3,#FF8128)] text-[#2a1405]'
+                      ? 'bg-[linear-gradient(180deg,#FFC28A,#FF791F)] text-[#1a0d02]'
                       : done
                         ? 'bg-[var(--soft-glass)] text-[var(--accent-ink)]'
                         : 'bg-[var(--hairline)] text-3')

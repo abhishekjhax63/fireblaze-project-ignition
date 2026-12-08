@@ -238,7 +238,7 @@ function SearchSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
               <button
                 key={s}
                 onClick={() => setQ(s)}
-                className="rounded-full border border-[var(--hairline-strong)] px-3 py-1.5 text-[12px] font-semibold text-2 transition-colors hover:border-[rgba(255,129,40,.4)] hover:text-1"
+                className="rounded-full border border-[var(--hairline-strong)] px-3 py-1.5 text-[12px] font-semibold text-2 transition-colors hover:border-[rgba(255,121,31,.4)] hover:text-1"
               >
                 {s}
               </button>

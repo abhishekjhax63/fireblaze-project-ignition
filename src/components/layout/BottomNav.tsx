@@ -24,7 +24,7 @@ export function BottomNav() {
         {/* molten illumination that travels under the active destination */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-6 bottom-1.5 -z-10 h-8 rounded-full bg-[radial-gradient(60%_100%_at_50%_100%,rgba(255,129,40,.28),transparent_72%)] blur-[10px]"
+          className="pointer-events-none absolute inset-x-6 bottom-1.5 -z-10 h-8 rounded-full bg-[radial-gradient(60%_100%_at_50%_100%,rgba(255,121,31,.28),transparent_72%)] blur-[10px]"
         />
 
         {DOCK_ITEMS.map((item) => {
@@ -44,10 +44,10 @@ export function BottomNav() {
                   <motion.span
                     layoutId="dock-highlight"
                     transition={{ type: 'spring', stiffness: 430, damping: 34 }}
-                    className="absolute inset-0 -z-10 overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,rgba(255,177,107,.26),rgba(232,93,22,.14))] ring-1 ring-inset ring-[rgba(255,129,40,.4)] backdrop-blur"
+                    className="absolute inset-0 -z-10 overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,rgba(255,194,138,.22),rgba(255,69,0,.16))] ring-1 ring-inset ring-[rgba(255,121,31,.42)] backdrop-blur"
                   >
-                    <span className="absolute inset-x-2 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,205,160,.85),transparent)]" />
-                    <span className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(70%_100%_at_50%_100%,rgba(255,129,40,.4),transparent)]" />
+                    <span className="absolute inset-x-2 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,194,138,.85),transparent)]" />
+                    <span className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(70%_100%_at_50%_100%,rgba(255,121,31,.4),transparent)]" />
                   </motion.span>
                 </>
               )}
@@ -58,7 +58,7 @@ export function BottomNav() {
                 className="relative grid place-items-center"
               >
                 {active && (
-                  <span className="absolute -inset-2 -z-10 rounded-full bg-[radial-gradient(circle,rgba(255,129,40,.5),transparent_70%)] blur-[7px]" />
+                  <span className="absolute -inset-2 -z-10 rounded-full bg-[radial-gradient(circle,rgba(255,121,31,.5),transparent_70%)] blur-[7px]" />
                 )}
                 <Icon
                   size={21}

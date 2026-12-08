@@ -21,7 +21,7 @@ import { cn } from '@/lib/cn'
 
 const STAGE_ICON = [Compass, Wrench, Hammer, Megaphone, Send]
 const KIND_TONE: Record<string, string> = {
-  Guide: 'text-[#ffb16b] border-[rgba(255,177,107,.35)] bg-[rgba(255,177,107,.12)]',
+  Guide: 'text-[#ffc28a] border-[rgba(255,194,138,.35)] bg-[rgba(255,194,138,.12)]',
   Track: 'text-[#9ec6ff] border-[rgba(158,198,255,.3)] bg-[rgba(158,198,255,.1)]',
   Template: 'text-[#7ddc9a] border-[rgba(125,220,154,.35)] bg-[rgba(125,220,154,.1)]',
   Roadmap: 'text-2 border-[var(--hairline-strong)] bg-[var(--hairline)]',
@@ -58,7 +58,7 @@ export default function Career() {
               >
                 <GlassCard className="flex h-full flex-col p-5">
                   <div className="flex items-center justify-between">
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
                       <Icon size={19} />
                     </span>
                     <span className="font-mono text-[11px] text-3">0{i + 1}</span>

@@ -131,19 +131,19 @@ export default function Lesson() {
         <div className="flex flex-col gap-5">
           {/* player */}
           <GlassCard className="overflow-hidden p-0">
-            <div className="relative aspect-video w-full overflow-hidden bg-[radial-gradient(120%_120%_at_30%_0%,rgba(255,129,40,.28),rgba(0,0,0,.6))]">
+            <div className="relative aspect-video w-full overflow-hidden bg-[radial-gradient(120%_120%_at_30%_0%,rgba(255,121,31,.28),rgba(0,0,0,.6))]">
               <div className="absolute inset-0 grid place-items-center">
                 <button
                   onClick={() => setPlaying((p) => !p)}
                   aria-label={playing ? 'Pause' : 'Play'}
-                  className="group relative grid h-20 w-20 place-items-center rounded-full bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02] shadow-[0_20px_50px_-16px_rgba(255,129,40,.9)] transition-transform active:scale-95"
+                  className="group relative grid h-20 w-20 place-items-center rounded-full bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02] shadow-[0_20px_50px_-16px_rgba(255,121,31,.9)] transition-transform active:scale-95"
                 >
                   {playing ? <Pause size={26} /> : <Play size={26} className="ml-0.5" />}
-                  <span className="absolute -inset-3 rounded-full border border-[rgba(255,129,40,.4)]" />
+                  <span className="absolute -inset-3 rounded-full border border-[rgba(255,121,31,.4)]" />
                 </button>
               </div>
               <div className="absolute left-4 top-4 rounded-xl border border-[var(--hairline)] bg-black/35 px-3 py-2 backdrop-blur">
-                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#ffb16b]">
+                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#ffc28a]">
                   {lesson.kind} · lesson {idx + 1}
                 </div>
                 <div className="text-[12px] font-semibold text-white">{lesson.title}</div>
@@ -159,7 +159,7 @@ export default function Lesson() {
                 <button
                   onClick={() => setPlaying((p) => !p)}
                   aria-label={playing ? 'Pause' : 'Play'}
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]"
                 >
                   {playing ? <Pause size={17} /> : <Play size={17} className="ml-0.5" />}
                 </button>
@@ -178,8 +178,8 @@ export default function Lesson() {
                     value={t}
                     onChange={(e) => setT(Number(e.target.value))}
                     aria-label="Seek"
-                    className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--hairline-strong)] accent-[#ff8128]"
-                    style={{ accentColor: '#ff8128' }}
+                    className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--hairline-strong)] accent-[#ff791f]"
+                    style={{ accentColor: '#ff791f' }}
                   />
                   <div className="mt-1.5 flex justify-between font-mono text-[10px] text-3">
                     <span>{fmt(t)}</span>
@@ -271,9 +271,9 @@ export default function Lesson() {
                   <h2 className="font-display text-[15px] font-bold text-1">Bookmarked moments</h2>
                 </div>
                 {saved.includes(lesson.id) ? (
-                  <div className="mt-4 flex items-center justify-between rounded-2xl border border-[rgba(255,129,40,.35)] bg-[rgba(255,129,40,.08)] px-3.5 py-3">
+                  <div className="mt-4 flex items-center justify-between rounded-2xl border border-[rgba(255,121,31,.35)] bg-[rgba(255,121,31,.08)] px-3.5 py-3">
                     <span className="text-[13px] text-1">Whole lesson bookmarked</span>
-                    <span className="font-mono text-[11px] text-[#ffb16b]">00:00</span>
+                    <span className="font-mono text-[11px] text-[#ffc28a]">00:00</span>
                   </div>
                 ) : (
                   <p className="mt-3 text-[13px] text-3">
@@ -364,7 +364,7 @@ export default function Lesson() {
                         to={`/lesson/${l.id}`}
                         className={cn(
                           'flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors',
-                          active ? 'bg-[rgba(255,129,40,.12)]' : 'hover:bg-[var(--glass-bg)]',
+                          active ? 'bg-[rgba(255,121,31,.12)]' : 'hover:bg-[var(--glass-bg)]',
                         )}
                       >
                         {cd ? (

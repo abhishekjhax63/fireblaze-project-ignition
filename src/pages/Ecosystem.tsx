@@ -26,7 +26,7 @@ export default function Ecosystem() {
 
       {/* company overview */}
       <GlassCard strong className="relative overflow-hidden p-6 sm:p-7">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_120%_at_15%_-10%,rgba(255,129,40,.22),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_120%_at_15%_-10%,rgba(255,121,31,.22),transparent_60%)]" />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-xl">
             <div className="flex items-center gap-2">
@@ -81,7 +81,7 @@ export default function Ecosystem() {
                   <div className="relative flex items-start justify-between gap-3">
                     <span
                       className="grid h-12 w-12 place-items-center rounded-2xl text-[#1a0d02]"
-                      style={{ background: `linear-gradient(180deg, ${p.tone}, #E85D16)` }}
+                      style={{ background: `linear-gradient(180deg, ${p.tone}, #FF4500)` }}
                     >
                       <Boxes size={20} />
                     </span>

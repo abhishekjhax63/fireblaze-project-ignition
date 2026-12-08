@@ -123,7 +123,7 @@ function Core({ lit, assembled }: { lit: string[]; assembled: boolean }) {
       </mesh>
       <mesh scale={0.7}>
         <icosahedronGeometry args={[0.42, 1]} />
-        <meshBasicMaterial color="#fff5ec" transparent opacity={0.85} />
+        <meshBasicMaterial color="#F8F9FC" transparent opacity={0.85} />
       </mesh>
       <Nucleus />
 

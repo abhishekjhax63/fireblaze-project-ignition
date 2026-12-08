@@ -85,7 +85,7 @@ export function Chip({
   const tones = {
     default: 'bg-[var(--glass-bg)] text-2 border-[var(--glass-border)]',
     blaze:
-      'bg-[linear-gradient(180deg,rgba(255,177,107,.22),rgba(232,93,22,.12))] text-[var(--accent-ink)] border-[rgba(255,129,40,.34)]',
+      'bg-[linear-gradient(180deg,rgba(255,194,138,.20),rgba(255,69,0,.10))] text-[var(--accent-ink)] border-[rgba(255,121,31,.34)]',
     outline: 'bg-transparent text-2 border-[var(--hairline-strong)]',
     muted: 'bg-[var(--hairline)] text-3 border-transparent',
   }
@@ -105,7 +105,7 @@ export function Chip({
 /** Clearly-labelled marker for prototype / sample data (no fabricated claims). */
 export function SampleBadge({ label = 'Sample data' }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(255,129,40,.3)] bg-[rgba(255,129,40,.1)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-ink)]">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(255,121,31,.3)] bg-[rgba(255,121,31,.1)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-ink)]">
       {label}
     </span>
   )
@@ -137,13 +137,13 @@ export function Progress({
         className={cn(
           'relative h-full rounded-full transition-[width] duration-700 ease-out',
           tone === 'blaze'
-            ? 'bg-[linear-gradient(90deg,#FFB16B,#FF8128)] shadow-[0_0_12px_rgba(255,129,40,.7)]'
+            ? 'bg-[linear-gradient(90deg,#FF791F,#FF4500)] shadow-[0_0_12px_rgba(255,121,31,.55)]'
             : 'bg-[var(--text-1)]',
         )}
         style={{ width: `${pct}%` }}
       >
         {tone === 'blaze' && (
-          <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-[#ffd9b3] shadow-[0_0_12px_3px_rgba(255,129,40,.9)]" />
+          <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-[#ffc28a] shadow-[0_0_12px_3px_rgba(255,121,31,.9)]" />
         )}
       </div>
     </div>
@@ -172,9 +172,9 @@ export function Ring({
       <svg width={size} height={size} className="-rotate-90 overflow-visible">
         <defs>
           <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFD9B3" />
-            <stop offset="55%" stopColor="#FF8128" />
-            <stop offset="100%" stopColor="#E85D16" />
+            <stop offset="0%" stopColor="#FFC28A" />
+            <stop offset="55%" stopColor="#FF791F" />
+            <stop offset="100%" stopColor="#FF4500" />
           </linearGradient>
           <filter id="ringGlow" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="3" result="b" />
@@ -239,7 +239,7 @@ export function SectionHeading({
             align === 'center' && 'justify-center',
           )}
         >
-          <span className="h-px w-6 bg-[linear-gradient(90deg,transparent,#ff8128)]" />
+          <span className="h-px w-6 bg-[linear-gradient(90deg,transparent,#ff791f)]" />
           {eyebrow}
         </div>
       )}
@@ -285,11 +285,11 @@ export function Skeleton({ className }: { className?: string }) {
 
 /* ---------------------------------------------------------- Avatar */
 const AVATAR_TONES = [
-  ['#FF8128', '#E85D16'],
-  ['#FFB16B', '#FF8128'],
-  ['#E85D16', '#7a2e08'],
-  ['#FFC79A', '#E85D16'],
-  ['#FF8128', '#101010'],
+  ['#FF791F', '#B3300A'],
+  ['#FFC28A', '#FF791F'],
+  ['#FF4500', '#7A2408'],
+  ['#FFC28A', '#FF4500'],
+  ['#FF9E4A', '#5A1D05'],
 ]
 
 export function Avatar({
@@ -365,7 +365,7 @@ export function Segmented<T extends string>({
               'inline-flex items-center gap-1.5 rounded-full font-semibold transition-all duration-300',
               size === 'sm' ? 'px-3 py-1.5 text-[12px]' : 'px-4 py-2 text-[13px]',
               active
-                ? 'bg-[linear-gradient(180deg,#FFD9B3,#FF8128_52%,#E85D16)] text-[#2a1405] shadow-[0_1px_0_rgba(255,255,255,.5)_inset,0_10px_24px_-12px_rgba(255,129,40,.9)]'
+                ? 'bg-[linear-gradient(180deg,#FFC28A,#FF791F_52%,#FF4500)] text-[#1a0d02] shadow-[0_1px_0_rgba(255,255,255,.45)_inset,0_-2px_6px_rgba(150,60,0,.4)_inset,0_10px_24px_-12px_rgba(255,121,31,.9)]'
                 : 'text-2 hover:text-1',
             )}
           >

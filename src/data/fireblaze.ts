@@ -782,7 +782,7 @@ export const ECOSYSTEM: Product[] = [
       'AI-powered digital infrastructure since 2017 — building, automating and scaling enterprises with AI, enterprise software and data.',
     tags: ['AI', 'Digital infrastructure'],
     href: 'https://fireblaze.in/',
-    tone: '#FF8128',
+    tone: '#FF791F',
   },
   {
     id: 'shiksha',
@@ -792,7 +792,7 @@ export const ECOSYSTEM: Product[] = [
       'An academic management platform connecting institutions, teachers, students and parents through one intelligent system.',
     tags: ['Learning', 'Academic management'],
     href: 'https://fireblaze.in/products/shiksha-saarathi/',
-    tone: '#FFB16B',
+    tone: '#FFC28A',
   },
   {
     id: 'udyog',
@@ -802,7 +802,7 @@ export const ECOSYSTEM: Product[] = [
       'An all-in-one business management platform consolidating CRM, payroll, employee management and collaboration.',
     tags: ['CRM', 'Payroll', 'Operations'],
     href: 'https://fireblaze.in/products/mera-udyog/',
-    tone: '#E85D16',
+    tone: '#FF4500',
   },
   {
     id: 'school',
@@ -812,7 +812,7 @@ export const ECOSYSTEM: Product[] = [
       "Nagpur's AI and technology training institute delivering industry-focused programs in Data Science, Machine Learning, Full Stack Development and Cloud Computing.",
     tags: ['Artificial Intelligence', 'Training', 'Future tech'],
     href: 'https://fireblazeaischool.in/',
-    tone: '#FF8128',
+    tone: '#FF791F',
   },
   {
     id: 'custom',
@@ -821,7 +821,7 @@ export const ECOSYSTEM: Product[] = [
     blurb: 'Bespoke software engineered around your real workflow instead of a generic feature list.',
     tags: ['Engineering'],
     href: 'https://fireblaze.in/services/custom-software-development/',
-    tone: '#FFB16B',
+    tone: '#FFC28A',
   },
   {
     id: 'hrms',
@@ -830,7 +830,7 @@ export const ECOSYSTEM: Product[] = [
     blurb: 'Removes manual HR processes, reduces compliance risk and improves employee experience.',
     tags: ['HR', 'Compliance'],
     href: 'https://fireblaze.in/services/hrms-solutions/',
-    tone: '#E85D16',
+    tone: '#FF4500',
   },
   {
     id: 'crm',
@@ -839,7 +839,7 @@ export const ECOSYSTEM: Product[] = [
     blurb: 'Prevents revenue loss from weak lead management and fragmented customer data.',
     tags: ['Sales', 'Data'],
     href: 'https://fireblaze.in/services/crm-solutions/',
-    tone: '#FF8128',
+    tone: '#FF791F',
   },
   {
     id: 'web',
@@ -848,7 +848,7 @@ export const ECOSYSTEM: Product[] = [
     blurb: 'Replaces slow, outdated web presence with a professional, high-converting digital platform.',
     tags: ['Web'],
     href: 'https://fireblaze.in/services/web-development/',
-    tone: '#FFB16B',
+    tone: '#FFC28A',
   },
   {
     id: 'aisol',
@@ -858,7 +858,7 @@ export const ECOSYSTEM: Product[] = [
       'From AI strategy and consulting to generative and agentic AI, chatbots, LLM integration and RAG systems built into production.',
     tags: ['Generative AI', 'RAG', 'Agents'],
     href: 'https://fireblaze.in/services/ai-solutions/',
-    tone: '#FF8128',
+    tone: '#FF791F',
   },
   {
     id: 'data',
@@ -868,7 +868,7 @@ export const ECOSYSTEM: Product[] = [
       'Analytics, interactive dashboards, ETL pipelines and business intelligence that turn existing data into decisions.',
     tags: ['Analytics', 'BI'],
     href: 'https://fireblaze.in/services/data-analytics/',
-    tone: '#E85D16',
+    tone: '#FF4500',
   },
 ]
 
@@ -930,8 +930,8 @@ export type Achievement = {
 export const ACHIEVEMENTS: Achievement[] = [
   { id: 'ach-spark', title: 'First Ignition', level: 'Spark', tone: '#C08A5A', material: 'Bronze', detail: 'Completed your first lesson.', xp: 100 },
   { id: 'ach-ember', title: 'Consistency Ember', level: 'Ember', tone: '#D7D2CC', material: 'Brushed metal', detail: 'Held a 7-day learning streak.', xp: 300 },
-  { id: 'ach-flame', title: 'Challenge Flame', level: 'Flame', tone: '#FF8128', material: 'Orange crystal', detail: 'Solved 10 daily challenges.', xp: 500 },
-  { id: 'ach-blaze', title: 'Builder Blaze', level: 'Blaze', tone: '#FFB16B', material: 'Liquid gold', detail: 'Shipped a capstone project.', xp: 800 },
+  { id: 'ach-flame', title: 'Challenge Flame', level: 'Flame', tone: '#FF791F', material: 'Orange crystal', detail: 'Solved 10 daily challenges.', xp: 500 },
+  { id: 'ach-blaze', title: 'Builder Blaze', level: 'Blaze', tone: '#FFC28A', material: 'Liquid gold', detail: 'Shipped a capstone project.', xp: 800 },
   { id: 'ach-inferno', title: 'Arena Inferno', level: 'Inferno', tone: '#B9C2CC', material: 'Polished titanium', detail: 'Reached a Tech League demo day.', xp: 1200 },
   { id: 'ach-elite', title: 'Fireblaze Elite', level: 'Fireblaze Elite', tone: '#101010', material: 'Illuminated obsidian', detail: 'Mastered a full learning path.', xp: 2000 },
 ]

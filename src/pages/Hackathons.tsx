@@ -28,7 +28,7 @@ import { cn } from '@/lib/cn'
 
 const STATUS: Record<Hackathon['status'], { label: string; tone: string }> = {
   upcoming: { label: 'Registration open', tone: 'text-[#7ddc9a] border-[rgba(125,220,154,.35)] bg-[rgba(125,220,154,.1)]' },
-  active: { label: 'In progress', tone: 'text-[#ffb16b] border-[rgba(255,177,107,.35)] bg-[rgba(255,177,107,.12)]' },
+  active: { label: 'In progress', tone: 'text-[#ffc28a] border-[rgba(255,194,138,.35)] bg-[rgba(255,194,138,.12)]' },
   past: { label: 'Concluded', tone: 'text-3 border-[var(--hairline-strong)] bg-[var(--hairline)]' },
 }
 
@@ -51,7 +51,7 @@ export default function Hackathons() {
 
       {/* hero banner */}
       <BlazePanel className="relative">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_110%_at_85%_-10%,rgba(255,129,40,.28),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_110%_at_85%_-10%,rgba(255,121,31,.28),transparent_60%)]" />
         <div className="relative grid items-center gap-2 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -161,7 +161,7 @@ export default function Hackathons() {
                 to={`/hackathons/${h.id}`}
                 className="glass edge-light group flex flex-col gap-4 rounded-3xl p-5 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--hairline-strong)] sm:flex-row sm:items-center"
               >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
                   <Trophy size={24} />
                 </span>
 

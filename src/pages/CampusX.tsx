@@ -22,7 +22,7 @@ import { useApp } from '@/store/app'
 import { cn } from '@/lib/cn'
 
 const LEVEL_TONE: Record<string, string> = {
-  Hub: 'text-[#ffb16b] border-[rgba(255,177,107,.35)] bg-[rgba(255,177,107,.12)]',
+  Hub: 'text-[#ffc28a] border-[rgba(255,194,138,.35)] bg-[rgba(255,194,138,.12)]',
   Active: 'text-[#7ddc9a] border-[rgba(125,220,154,.35)] bg-[rgba(125,220,154,.1)]',
   Growing: 'text-[#9ec6ff] border-[rgba(158,198,255,.3)] bg-[rgba(158,198,255,.1)]',
   Emerging: 'text-3 border-[var(--hairline-strong)] bg-[var(--hairline)]',
@@ -71,10 +71,10 @@ export default function CampusX() {
 
       {/* summary */}
       <GlassCard strong className="relative overflow-hidden p-6">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_120%_at_80%_0%,rgba(255,129,40,.2),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_120%_at_80%_0%,rgba(255,121,31,.2),transparent_60%)]" />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
               <Network size={24} />
             </span>
             <div>
@@ -326,7 +326,7 @@ export default function CampusX() {
                 <div key={e.id} className="rounded-2xl border border-[var(--hairline)] p-3.5">
                   <div className="flex items-center justify-between gap-3">
                     <span className="truncate text-[13.5px] font-semibold text-1">{e.type}</span>
-                    <span className="shrink-0 rounded-full border border-[rgba(255,177,107,.35)] bg-[rgba(255,177,107,.12)] px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#ffb16b]">
+                    <span className="shrink-0 rounded-full border border-[rgba(255,194,138,.35)] bg-[rgba(255,194,138,.12)] px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#ffc28a]">
                       {e.status}
                     </span>
                   </div>

@@ -80,9 +80,9 @@ export default function Community() {
               {!composing ? (
                 <button
                   onClick={() => setComposing(true)}
-                  className="flex items-center gap-3 rounded-2xl border border-dashed border-[var(--hairline-strong)] px-4 py-3 text-left transition-colors hover:border-[rgba(255,129,40,.4)]"
+                  className="flex items-center gap-3 rounded-2xl border border-dashed border-[var(--hairline-strong)] px-4 py-3 text-left transition-colors hover:border-[rgba(255,121,31,.4)]"
                 >
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
                     <Plus size={17} />
                   </span>
                   <span className="text-[13px] text-2">Share an update, a win or a question…</span>
@@ -152,7 +152,7 @@ export default function Community() {
                               className={cn(
                                 'ml-auto rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors',
                                 isFollowing
-                                  ? 'border-[rgba(255,129,40,.4)] bg-[rgba(255,129,40,.1)] text-[#ffb16b]'
+                                  ? 'border-[rgba(255,121,31,.4)] bg-[rgba(255,121,31,.1)] text-[#ffc28a]'
                                   : 'border-[var(--hairline-strong)] text-2 hover:text-1',
                               )}
                             >

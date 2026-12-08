@@ -12,8 +12,8 @@ import { cn } from '@/lib/cn'
 const MATERIAL_STOPS: Record<string, [string, string, string]> = {
   Bronze: ['#EFC593', '#C08A5A', '#7E552B'],
   'Brushed metal': ['#FBFAF8', '#D7D2CC', '#938D85'],
-  'Orange crystal': ['#FFD9B3', '#FF8128', '#B84A0C'],
-  'Liquid gold': ['#FFF2CF', '#FFB16B', '#C27A22'],
+  'Orange crystal': ['#FFC28A', '#FF791F', '#FF4500'],
+  'Liquid gold': ['#FFE7CE', '#FFC28A', '#FF791F'],
   'Polished titanium': ['#EEF2F6', '#B9C2CC', '#6C7581'],
   'Illuminated obsidian': ['#4A4A50', '#18181C', '#000000'],
 }
@@ -86,7 +86,7 @@ function BlazeBadge({
           width={b.w - 2}
           height={Math.max(2, b.h * 0.28)}
           rx="1.4"
-          fill="#fff5ec"
+          fill="#F8F9FC"
           opacity="0.32"
         />
       ))}
@@ -167,14 +167,14 @@ function BadgeCard({
                     animate={{ opacity: 0, scale: 2.1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.9, ease: 'easeOut' }}
-                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#ffb16b]"
+                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#ffc28a]"
                   />
                   <motion.span
                     initial={{ opacity: 0.7, scale: 0.2 }}
                     animate={{ opacity: 0, scale: 2.6 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 1.1, ease: 'easeOut' }}
-                    className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,129,40,.6),transparent_65%)]"
+                    className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,121,31,.6),transparent_65%)]"
                   />
                 </>
               )}
@@ -243,7 +243,7 @@ export default function Achievements() {
 
       {/* current standing */}
       <GlassCard strong className="relative overflow-hidden p-6 sm:p-7">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_120%_at_85%_0%,rgba(255,129,40,.22),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_120%_at_85%_0%,rgba(255,121,31,.22),transparent_60%)]" />
         <div className="relative grid items-center gap-7 lg:grid-cols-[auto_1fr]">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -334,7 +334,7 @@ export default function Achievements() {
                   className={cn(
                     'flex items-center gap-4 rounded-2xl border p-3.5',
                     i === lvl.idx
-                      ? 'border-[rgba(255,129,40,.45)] bg-[rgba(255,129,40,.06)]'
+                      ? 'border-[rgba(255,121,31,.45)] bg-[rgba(255,121,31,.06)]'
                       : 'border-[var(--hairline)]',
                   )}
                 >
@@ -343,7 +343,7 @@ export default function Achievements() {
                     <div className="flex items-center gap-2">
                       <span className="text-[13.5px] font-semibold text-1">{l.name}</span>
                       {i === lvl.idx && (
-                        <span className="rounded-full bg-[rgba(255,129,40,.16)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#ffb16b]">
+                        <span className="rounded-full bg-[rgba(255,121,31,.16)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#ffc28a]">
                           You
                         </span>
                       )}

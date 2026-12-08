@@ -57,14 +57,14 @@ export default function Settings() {
         <SampleBadge label="Local preferences" />
       </div>
 
-      {/* display & motion — Fireblaze OS uses one permanent theme (spec §1) */}
+      {/* display & motion — one permanent obsidian theme (spec §1) */}
       <GlassCard className="p-5 sm:p-6">
         <div className="flex items-center gap-2">
           <Sparkles size={16} className="text-accent" />
           <h2 className="font-display text-[15px] font-bold text-1">Display &amp; motion</h2>
         </div>
         <p className="mt-1.5 text-[12.5px] text-2">
-          Fireblaze OS uses a single, permanent warm-ivory theme across the whole application.
+          One permanent obsidian theme across the whole application.
         </p>
 
         <div className="mt-3 border-t border-[var(--hairline)] pt-2">

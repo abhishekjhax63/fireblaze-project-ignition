@@ -43,8 +43,8 @@ function structuralCheck(code: string, solution: string) {
 
 const DIFF_TONE = {
   Easy: 'text-[#7ddc9a] border-[rgba(125,220,154,.3)] bg-[rgba(125,220,154,.1)]',
-  Medium: 'text-[#ffb16b] border-[rgba(255,177,107,.35)] bg-[rgba(255,177,107,.12)]',
-  Hard: 'text-[#ff8a7a] border-[rgba(255,138,122,.35)] bg-[rgba(255,138,122,.12)]',
+  Medium: 'text-[#ffc28a] border-[rgba(255,194,138,.35)] bg-[rgba(255,194,138,.12)]',
+  Hard: 'text-[#ff6b52] border-[rgba(255,107,82,.35)] bg-[rgba(255,107,82,.12)]',
 }
 
 export default function Challenges() {
@@ -82,7 +82,7 @@ export default function Challenges() {
       <GlassCard className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
               <Zap size={20} />
             </div>
             <div>
@@ -115,13 +115,13 @@ export default function Challenges() {
                 onClick={() => select(c)}
                 className={cn(
                   'glass edge-light flex items-start gap-3 rounded-2xl p-4 text-left transition-[border-color,transform]',
-                  on ? 'border-[rgba(255,129,40,.45)]' : 'hover:-translate-y-0.5',
+                  on ? 'border-[rgba(255,121,31,.45)]' : 'hover:-translate-y-0.5',
                 )}
               >
                 <span
                   className={cn(
                     'grid h-9 w-9 shrink-0 place-items-center rounded-xl',
-                    done ? 'bg-[#ff8128] text-[#1a0d02]' : 'bg-[var(--hairline)] text-2',
+                    done ? 'bg-[#ff791f] text-[#1a0d02]' : 'bg-[var(--hairline)] text-2',
                   )}
                 >
                   {c.kind === 'code' ? <Code2 size={16} /> : <ListChecks size={16} />}
@@ -212,7 +212,7 @@ export default function Challenges() {
                 className={cn(
                   'grid h-8 w-8 place-items-center rounded-xl font-mono text-[12px]',
                   r.rank === 1
-                    ? 'bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]'
+                    ? 'bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]'
                     : 'bg-[var(--hairline)] text-2',
                 )}
               >
@@ -224,7 +224,7 @@ export default function Challenges() {
                   {r.college}
                 </span>
               </span>
-              <span className="font-mono text-[12px] text-[#ffb16b]">{r.xp.toLocaleString()} XP</span>
+              <span className="font-mono text-[12px] text-[#ffc28a]">{r.xp.toLocaleString()} XP</span>
             </div>
           ))}
         </div>
@@ -275,7 +275,7 @@ function CodeWorkspace({
         <div className="relative flex">
           <pre
             aria-hidden
-            className="select-none border-r border-[var(--hairline)] px-3 py-3 text-right font-mono text-[12.5px] leading-relaxed text-[rgba(255,245,236,.28)]"
+            className="select-none border-r border-[var(--hairline)] px-3 py-3 text-right font-mono text-[12.5px] leading-relaxed text-[rgba(248,249,252,.28)]"
           >
             {lines.map((_, i) => (
               <div key={i}>{i + 1}</div>
@@ -289,7 +289,7 @@ function CodeWorkspace({
             }}
             spellCheck={false}
             aria-label="Code editor"
-            className="min-h-[180px] flex-1 resize-y bg-transparent px-3 py-3 font-mono text-[12.5px] leading-relaxed text-[#fff5ec] outline-none"
+            className="min-h-[180px] flex-1 resize-y bg-transparent px-3 py-3 font-mono text-[12.5px] leading-relaxed text-[#F8F9FC] outline-none"
           />
         </div>
       </div>
@@ -331,11 +331,11 @@ function CodeWorkspace({
             'mt-4 rounded-2xl border p-4',
             result.pass
               ? 'border-[rgba(125,220,154,.35)] bg-[rgba(125,220,154,.08)]'
-              : 'border-[rgba(255,138,122,.3)] bg-[rgba(255,138,122,.08)]',
+              : 'border-[rgba(255,107,82,.3)] bg-[rgba(255,107,82,.08)]',
           )}
         >
           <div className="flex items-center gap-2 text-[13px] font-semibold text-1">
-            {result.pass ? <CheckCircle2 size={16} className="text-[#7ddc9a]" /> : <XCircle size={16} className="text-[#ff8a7a]" />}
+            {result.pass ? <CheckCircle2 size={16} className="text-[#7ddc9a]" /> : <XCircle size={16} className="text-[#ff6b52]" />}
             {result.pass ? 'Structure matches the reference approach' : 'Not quite — keep going'}
           </div>
           <p className="mt-2 text-[12.5px] leading-relaxed text-2">
@@ -346,7 +346,7 @@ function CodeWorkspace({
       )}
 
       {showSolution && (
-        <pre className="mt-4 overflow-x-auto rounded-2xl border border-[var(--hairline)] bg-[rgba(8,8,10,.55)] p-4 font-mono text-[12.5px] leading-relaxed text-[#ffd9b3]">
+        <pre className="mt-4 overflow-x-auto rounded-2xl border border-[var(--hairline)] bg-[rgba(8,8,10,.55)] p-4 font-mono text-[12.5px] leading-relaxed text-[#ffc28a]">
           {solution}
         </pre>
       )}
@@ -394,7 +394,7 @@ function QuizWorkspace({
               reveal && isAnswer
                 ? 'border-[rgba(125,220,154,.4)] bg-[rgba(125,220,154,.08)]'
                 : reveal && chosen
-                  ? 'border-[rgba(255,138,122,.4)] bg-[rgba(255,138,122,.08)]'
+                  ? 'border-[rgba(255,107,82,.4)] bg-[rgba(255,107,82,.08)]'
                   : 'border-[var(--hairline)] hover:border-[var(--hairline-strong)]',
             )}
           >
@@ -403,7 +403,7 @@ function QuizWorkspace({
             </span>
             <span className="flex-1 text-[13.5px] text-1">{o}</span>
             {reveal && isAnswer && <CheckCircle2 size={16} className="text-[#7ddc9a]" />}
-            {reveal && chosen && !isAnswer && <XCircle size={16} className="text-[#ff8a7a]" />}
+            {reveal && chosen && !isAnswer && <XCircle size={16} className="text-[#ff6b52]" />}
           </button>
         )
       })}
@@ -421,7 +421,7 @@ function QuizWorkspace({
               </>
             ) : (
               <>
-                <XCircle size={16} className="text-[#ff8a7a]" /> Not quite
+                <XCircle size={16} className="text-[#ff6b52]" /> Not quite
               </>
             )}
           </div>

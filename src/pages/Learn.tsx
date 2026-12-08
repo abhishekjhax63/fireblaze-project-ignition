@@ -83,7 +83,7 @@ function SkillSection() {
                   className={cn(
                     'flex items-center justify-between rounded-2xl border px-3.5 py-3 text-left transition-colors',
                     selected === n.id
-                      ? 'border-[rgba(255,129,40,.45)] bg-[rgba(255,129,40,.1)]'
+                      ? 'border-[rgba(255,121,31,.45)] bg-[rgba(255,121,31,.1)]'
                       : 'border-[var(--hairline)] hover:border-[var(--hairline-strong)]',
                   )}
                 >
@@ -202,7 +202,7 @@ export default function Learn() {
       <GlassCard className="relative overflow-hidden p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-4">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
               <Network size={19} />
             </span>
             <div>
@@ -275,7 +275,7 @@ export default function Learn() {
               className={cn(
                 'shrink-0 rounded-full border px-3.5 py-2 text-[12.5px] font-semibold transition-all',
                 cat === c
-                  ? 'border-[rgba(255,129,40,.45)] bg-[rgba(255,129,40,.14)] text-[#ffb16b]'
+                  ? 'border-[rgba(255,121,31,.45)] bg-[rgba(255,121,31,.14)] text-[#ffc28a]'
                   : 'border-[var(--hairline)] text-2 hover:text-1',
               )}
             >

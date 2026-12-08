@@ -35,7 +35,7 @@ export function LogoPhysical() {
             position={t.position}
           >
             <meshPhysicalMaterial
-              color="#fff5ec"
+              color="#F8F9FC"
               metalness={0.45}
               roughness={0.18}
               clearcoat={1}
@@ -71,7 +71,7 @@ export function BlockMesh({
   assemble,
   scatter = [1, 0, 2],
   spin = 2.4,
-  color = '#fff5ec',
+  color = '#F8F9FC',
   emissive = '#ff8128',
   emissiveIntensity = 0.2,
   radius = 0.016,

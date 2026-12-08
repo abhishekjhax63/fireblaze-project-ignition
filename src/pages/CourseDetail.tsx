@@ -92,7 +92,7 @@ export default function CourseDetail() {
               <span className="inline-flex items-center gap-1.5">
                 <BookOpen size={13} /> {lessons.length} lessons
               </span>
-              <span className="font-mono text-[11.5px] text-[#ffb16b]">{course.fee}</span>
+              <span className="font-mono text-[11.5px] text-[#ffc28a]">{course.fee}</span>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -288,7 +288,7 @@ export default function CourseDetail() {
               transition={{ delay: i * 0.06 }}
             >
               <GlassCard className="flex h-full flex-col p-5">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFC28A,#FF4500)] text-[#1a0d02]">
                   <Target size={18} />
                 </span>
                 <h3 className="mt-4 font-display text-[15px] font-bold text-1">{p}</h3>
