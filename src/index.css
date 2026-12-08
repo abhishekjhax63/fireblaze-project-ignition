@@ -3,68 +3,82 @@
 @tailwind utilities;
 
 /* ============================================================
-   FIREBLAZE — DESIGN TOKENS
-   Two independent themes: Obsidian (dark) + Crystal (light)
+   FIREBLAZE — BLAZEGLASS DESIGN SYSTEM
+   Two independent themes: Obsidian (dark) + Crystal (light).
+   Surfaces are built from multiple physically-inspired layers:
+     base tint → refraction sheen → curved edge highlight →
+     fine metallic border → internal molten seam → depth shadow.
    ============================================================ */
 
 :root,
 [data-theme='obsidian'] {
-  --canvas: #0a0a0b;
-  --canvas-2: #101010;
-  --surface: #171717;
-  --surface-2: #1d1d1f;
-  --elevated: #212123;
+  --canvas: #06060a;
+  --canvas-2: #0b0b10;
+  --surface: #121218;
+  --surface-2: #191a22;
+  --elevated: #1e1f29;
 
-  --text-1: #fff5ec;
-  --text-2: rgba(255, 245, 236, 0.72);
-  --text-3: rgba(255, 245, 236, 0.46);
+  --text-1: #fdf6ee;
+  --text-2: rgba(253, 246, 238, 0.7);
+  --text-3: rgba(253, 246, 238, 0.42);
 
-  --hairline: rgba(255, 245, 236, 0.09);
-  --hairline-strong: rgba(255, 245, 236, 0.16);
+  --hairline: rgba(253, 246, 238, 0.08);
+  --hairline-strong: rgba(253, 246, 238, 0.15);
 
-  --glass-bg: rgba(255, 245, 236, 0.045);
-  --glass-bg-2: rgba(255, 245, 236, 0.08);
+  /* liquid glass stack */
+  --glass-bg: rgba(255, 245, 236, 0.04);
+  --glass-bg-2: rgba(255, 245, 236, 0.075);
   --glass-border: rgba(255, 245, 236, 0.1);
-  --glass-highlight: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-seam: rgba(255, 129, 40, 0.16);
+  --metal-1: rgba(255, 255, 255, 0.26);
+  --metal-2: rgba(255, 129, 40, 0.22);
 
-  --shadow-soft: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
-    0 30px 60px -32px rgba(0, 0, 0, 0.9);
+  --shadow-soft: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 80px -40px rgba(0, 0, 0, 0.95);
 
-  --glow: rgba(255, 129, 40, 0.45);
-  --glow-strong: rgba(255, 129, 40, 0.75);
+  --glow: rgba(255, 129, 40, 0.5);
+  --glow-strong: rgba(255, 129, 40, 0.85);
 
-  --grid-line: rgba(255, 245, 236, 0.045);
+  --grid-line: rgba(253, 246, 238, 0.04);
+  --env-1: rgba(255, 129, 40, 0.16);
+  --env-2: rgba(232, 93, 22, 0.09);
   color-scheme: dark;
 }
 
 [data-theme='crystal'] {
-  --canvas: #fdf7f1;
-  --canvas-2: #fff5ec;
+  --canvas: #fbf4ec;
+  --canvas-2: #fff8f1;
   --surface: #ffffff;
-  --surface-2: #fffaf5;
+  --surface-2: #fffaf4;
   --elevated: #ffffff;
 
-  --text-1: #191410;
-  --text-2: rgba(25, 20, 16, 0.68);
-  --text-3: rgba(25, 20, 16, 0.44);
+  --text-1: #201913;
+  --text-2: rgba(32, 25, 19, 0.66);
+  --text-3: rgba(32, 25, 19, 0.42);
 
-  --hairline: rgba(16, 16, 16, 0.09);
-  --hairline-strong: rgba(16, 16, 16, 0.16);
+  --hairline: rgba(16, 16, 16, 0.08);
+  --hairline-strong: rgba(16, 16, 16, 0.14);
 
-  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg: rgba(255, 255, 255, 0.6);
   --glass-bg-2: rgba(255, 255, 255, 0.82);
-  --glass-border: rgba(16, 16, 16, 0.07);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(16, 16, 16, 0.06);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-seam: rgba(232, 93, 22, 0.14);
+  --metal-1: rgba(255, 255, 255, 0.9);
+  --metal-2: rgba(232, 93, 22, 0.18);
 
-  --shadow-soft: 0 24px 60px -28px rgba(232, 93, 22, 0.28);
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.7) inset,
-    0 26px 50px -30px rgba(120, 60, 10, 0.28);
+  --shadow-soft: 0 30px 70px -34px rgba(200, 90, 30, 0.34);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+    0 34px 60px -36px rgba(150, 70, 15, 0.36);
 
-  --glow: rgba(232, 93, 22, 0.32);
-  --glow-strong: rgba(232, 93, 22, 0.55);
+  --glow: rgba(232, 93, 22, 0.3);
+  --glow-strong: rgba(232, 93, 22, 0.5);
 
-  --grid-line: rgba(16, 16, 16, 0.035);
+  --grid-line: rgba(16, 16, 16, 0.03);
+  --env-1: rgba(255, 129, 40, 0.14);
+  --env-2: rgba(232, 93, 22, 0.07);
   color-scheme: light;
 }
 
@@ -96,7 +110,7 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 129, 40, 0.28);
+  background: rgba(255, 129, 40, 0.3);
   color: var(--text-1);
 }
 
@@ -139,20 +153,167 @@ body {
     color: var(--text-3);
   }
 
-  .glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  /* ---------- BlazeGlass surface stack ---------- */
+  /* Base liquid-glass: layered tint + refraction sheen + curved edge
+     highlight + metallic border + internal molten seam + depth shadow. */
+  .glass,
+  .blaze-glass {
+    position: relative;
+    background:
+      linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--glass-bg-2) 90%, transparent) 0%,
+        var(--glass-bg) 46%,
+        color-mix(in srgb, var(--glass-bg) 60%, transparent) 100%
+      );
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-card);
+    isolation: isolate;
   }
 
-  .glass-strong {
-    background: var(--glass-bg-2);
-    backdrop-filter: blur(30px) saturate(160%);
-    -webkit-backdrop-filter: blur(30px) saturate(160%);
+  /* top curved specular highlight (the "curved glass" read) */
+  .glass::before,
+  .blaze-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        var(--glass-highlight) 0%,
+        transparent 14%,
+        transparent 86%,
+        color-mix(in srgb, var(--glass-highlight) 40%, transparent) 100%
+      );
+    -webkit-mask: linear-gradient(180deg, #000 0%, transparent 40%);
+    mask: linear-gradient(180deg, #000 0%, transparent 40%);
+    opacity: 0.55;
+    z-index: -1;
+  }
+
+  /* fine metallic rim + internal molten seam */
+  .glass::after,
+  .blaze-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      var(--metal-1),
+      transparent 26%,
+      transparent 70%,
+      var(--metal-2)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+  }
+
+  .glass-strong,
+  .blaze-glass-strong {
+    position: relative;
+    background:
+      linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--glass-bg-2) 100%, transparent) 0%,
+        color-mix(in srgb, var(--glass-bg) 92%, transparent) 60%,
+        color-mix(in srgb, var(--glass-bg-2) 70%, transparent) 100%
+      );
+    backdrop-filter: blur(38px) saturate(170%);
+    -webkit-backdrop-filter: blur(38px) saturate(170%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-card);
+    isolation: isolate;
+  }
+  .glass-strong::before,
+  .blaze-glass-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 80% at 12% 0%,
+      color-mix(in srgb, var(--glass-highlight) 55%, transparent),
+      transparent 60%
+    );
+    z-index: -1;
+  }
+  .glass-strong::after,
+  .blaze-glass-strong::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      var(--metal-1),
+      transparent 30%,
+      transparent 68%,
+      var(--metal-2)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+  }
+
+  /* An asymmetric editorial plate — layered information surface */
+  .blaze-plate {
+    position: relative;
+    border-radius: 1.75rem;
+    background:
+      linear-gradient(158deg, color-mix(in srgb, var(--surface-2) 92%, transparent), var(--surface));
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-card);
+    isolation: isolate;
+  }
+  .blaze-plate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--metal-2) 40%, transparent),
+      transparent 42%
+    );
+    opacity: 0.7;
+    z-index: -1;
+  }
+
+  /* A molten light channel — animated internal energy */
+  .molten-channel {
+    position: relative;
+    overflow: hidden;
+  }
+  .molten-channel::before {
+    content: '';
+    position: absolute;
+    inset-inline: -30%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--glow-strong),
+      transparent
+    );
+    animation: channel-sweep 4.5s linear infinite;
+    opacity: 0.85;
   }
 
   .surface {
@@ -166,17 +327,28 @@ body {
 
   /* Molten gradient text */
   .text-molten {
-    background: linear-gradient(100deg, #ffb16b 0%, #ff8128 42%, #e85d16 100%);
+    background: linear-gradient(100deg, #ffcf9a 0%, #ff8a2f 40%, #e85d16 78%, #ffb16b 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: molten-drift 9s ease-in-out infinite;
+  }
+
+  .text-frost {
+    background: linear-gradient(180deg, var(--text-1) 26%, var(--text-3) 128%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  .text-frost {
-    background: linear-gradient(180deg, var(--text-1) 30%, var(--text-3) 130%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* sculptural chrome type — dimensional, catches light top-down */
+  .text-sculpt {
+    color: var(--text-1);
+    text-shadow:
+      0 1px 0 color-mix(in srgb, var(--glass-highlight) 80%, transparent),
+      0 -1px 1px rgba(0, 0, 0, 0.35),
+      0 18px 40px rgba(0, 0, 0, 0.45);
   }
 
   /* Crystal top light-edge used on premium surfaces */
@@ -188,13 +360,124 @@ body {
     position: absolute;
     inset: 0 0 auto 0;
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--glass-highlight),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
     pointer-events: none;
+  }
+
+  /* Sculptural technology icon tile — layered glass + chrome rim + internal
+     orange illumination, with a ceramic core plate carved inside. */
+  .tech-tile {
+    isolation: isolate;
+    background:
+      linear-gradient(155deg, color-mix(in srgb, var(--glass-bg-2) 95%, transparent), var(--glass-bg));
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    box-shadow:
+      0 1px 0 0 color-mix(in srgb, var(--glass-highlight) 55%, transparent) inset,
+      0 10px 22px -12px rgba(0, 0, 0, 0.7),
+      0 0 22px -8px color-mix(in srgb, var(--glow) 55%, transparent);
+  }
+  .tech-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(140deg, var(--metal-1), transparent 40%, transparent 62%, var(--metal-2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+  }
+  .tech-core {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-2) 92%, transparent),
+      color-mix(in srgb, var(--glow) 22%, var(--surface))
+    );
+    box-shadow:
+      0 1px 0 0 color-mix(in srgb, var(--glass-highlight) 70%, transparent) inset,
+      0 -6px 14px -8px color-mix(in srgb, var(--glow-strong) 70%, transparent) inset;
+  }
+  .tech-tile-muted {
+    filter: saturate(0.5);
+    opacity: 0.62;
+  }
+  .tech-tile-muted svg {
+    color: var(--text-3) !important;
+  }
+
+  /* Floating liquid-glass dock — the primary mobile navigation surface.
+     A denser, more reflective relative of .glass-strong with an internal
+     molten under-glow so the bar reads as one physical slab of glass. */
+  .dock-glass {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--glass-bg-2) 100%, transparent) 0%,
+        color-mix(in srgb, var(--glass-bg) 88%, transparent) 100%
+      );
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      var(--shadow-card),
+      0 -8px 40px -18px color-mix(in srgb, var(--glow) 60%, transparent);
+  }
+  .dock-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        var(--glass-highlight) 0%,
+        transparent 30%,
+        transparent 78%,
+        color-mix(in srgb, var(--glass-seam) 70%, transparent) 100%
+      );
+    opacity: 0.6;
+    z-index: -1;
+  }
+  .dock-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      var(--metal-1),
+      transparent 32%,
+      transparent 66%,
+      var(--metal-2)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+  }
+
+  /* Tall curved "architectural glass" panel used as environment layer */
+  .arch-glass {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--glass-highlight) 22%, transparent),
+      transparent 60%
+    );
+    border-left: 1px solid var(--hairline);
+    border-right: 1px solid var(--hairline);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .grid-bg {
@@ -225,9 +508,70 @@ body {
     inset: 0;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.035;
+    opacity: 0.03;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes channel-sweep {
+  0% {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(40%);
+    opacity: 0;
+  }
+}
+
+@keyframes molten-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes rise-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.012);
+  }
+}
+
+@keyframes ripple-out {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.7);
   }
 }
 

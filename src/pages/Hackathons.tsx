@@ -12,10 +12,17 @@ import {
   Sparkles,
   ChevronRight,
 } from 'lucide-react'
-import { HeroEmblem } from '@/components/three/HeroEmblem'
+import { TrophySculpture } from '@/components/three/TrophySculpture'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { Countdown } from '@/components/ui/Countdown'
-import { Chip, GlassCard, SampleBadge, SectionHeading, Stat } from '@/components/ui/primitives'
+import {
+  BlazePanel,
+  Chip,
+  GlassCard,
+  SampleBadge,
+  SectionHeading,
+  Stat,
+} from '@/components/ui/primitives'
 import { HACKATHONS, type Hackathon } from '@/data/fireblaze'
 import { cn } from '@/lib/cn'
 
@@ -43,9 +50,9 @@ export default function Hackathons() {
       </div>
 
       {/* hero banner */}
-      <GlassCard strong className="relative overflow-hidden p-0">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_110%_at_85%_-10%,rgba(255,129,40,.3),transparent_60%)]" />
-        <div className="relative grid items-center gap-2 lg:grid-cols-[1.15fr_0.85fr]">
+      <BlazePanel className="relative">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_110%_at_85%_-10%,rgba(255,129,40,.28),transparent_60%)]" />
+        <div className="relative grid items-center gap-2 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -64,7 +71,7 @@ export default function Hackathons() {
               <Chip tone="blaze">{featured.season}</Chip>
             </div>
 
-            <h1 className="mt-4 font-display text-[clamp(1.75rem,6.4vw,3rem)] font-bold leading-[1.02] tracking-[-0.035em] text-1">
+            <h1 className="mt-4 font-display text-[clamp(1.75rem,6.4vw,3rem)] font-bold leading-[1.02] tracking-[-0.035em] text-sculpt">
               {featured.theme}
             </h1>
             <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-2">{featured.problem}</p>
@@ -94,11 +101,11 @@ export default function Hackathons() {
             </div>
           </motion.div>
 
-          <div className="relative order-first h-[240px] sm:h-[320px] lg:order-none lg:h-[440px]">
-            <HeroEmblem className="h-full w-full" />
+          <div className="relative order-first h-[260px] sm:h-[340px] lg:order-none lg:h-[460px]">
+            <TrophySculpture className="h-full w-full" />
           </div>
         </div>
-      </GlassCard>
+      </BlazePanel>
 
       {/* format strip */}
       <div className="grid gap-4 sm:grid-cols-3">

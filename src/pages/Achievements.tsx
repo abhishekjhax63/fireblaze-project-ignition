@@ -1,9 +1,9 @@
-import { useId, useMemo } from 'react'
-import { motion } from 'framer-motion'
+import { useId, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Trophy, Lock, Sparkles, CheckCircle2, Zap, Award } from 'lucide-react'
 import { GlassCard, Progress, Ring, SampleBadge, SectionHeading, Stat } from '@/components/ui/primitives'
 import { GlassButton } from '@/components/ui/GlassButton'
-import { ACHIEVEMENTS } from '@/data/fireblaze'
+import { ACHIEVEMENTS, type Achievement } from '@/data/fireblaze'
 import { LEVELS, LOGO_BLOCKS } from '@/lib/brand'
 import { useApp } from '@/store/app'
 import { cn } from '@/lib/cn'
@@ -108,6 +108,123 @@ function levelFor(xp: number) {
   return { idx, next, pct: next ? (into / span) * 100 : 100 }
 }
 
+/**
+ * A physical collectible in the gallery. Tilts toward the pointer like a
+ * held object and plays a short cinematic burst when it unlocks.
+ */
+function BadgeCard({
+  a,
+  owned,
+  onUnlock,
+}: {
+  a: Achievement
+  owned: boolean
+  onUnlock: () => void
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const srx = useSpring(rx, { stiffness: 220, damping: 20 })
+  const sry = useSpring(ry, { stiffness: 220, damping: 20 })
+  const rotateX = useTransform(srx, (v) => `${v}deg`)
+  const rotateY = useTransform(sry, (v) => `${v}deg`)
+  const [burst, setBurst] = useState(false)
+
+  function handleMove(e: React.PointerEvent<HTMLDivElement>) {
+    const el = ref.current
+    if (!el || e.pointerType === 'touch') return
+    const r = el.getBoundingClientRect()
+    rx.set(((e.clientY - r.top) / r.height - 0.5) * -14)
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 16)
+  }
+  function handleLeave() {
+    rx.set(0)
+    ry.set(0)
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45 }}
+      style={{ perspective: 900 }}
+    >
+      <motion.div style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}>
+        <GlassCard shape="plate" className="flex h-full flex-col items-center p-6 text-center">
+          <div className="relative" style={{ transform: 'translateZ(38px)' }}>
+            <BlazeBadge tone={a.tone} material={a.material} size={116} locked={!owned} />
+
+            {/* cinematic unlock burst */}
+            <AnimatePresence>
+              {burst && (
+                <>
+                  <motion.span
+                    initial={{ opacity: 0.9, scale: 0.3 }}
+                    animate={{ opacity: 0, scale: 2.1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.9, ease: 'easeOut' }}
+                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#ffb16b]"
+                  />
+                  <motion.span
+                    initial={{ opacity: 0.7, scale: 0.2 }}
+                    animate={{ opacity: 0, scale: 2.6 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 1.1, ease: 'easeOut' }}
+                    className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,129,40,.6),transparent_65%)]"
+                  />
+                </>
+              )}
+            </AnimatePresence>
+
+            {!owned && (
+              <span className="absolute bottom-0 right-0 grid h-8 w-8 place-items-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface)] text-3">
+                <Lock size={14} />
+              </span>
+            )}
+            {owned && (
+              <span className="absolute bottom-0 right-0 grid h-8 w-8 place-items-center rounded-full bg-[#7ddc9a] text-[#08301c]">
+                <CheckCircle2 size={15} />
+              </span>
+            )}
+          </div>
+
+          <div className="mt-4 font-display text-[14.5px] font-bold text-1">{a.title}</div>
+          <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-3">
+            {a.level} · {a.material}
+          </div>
+          <p className="mt-2.5 text-[12.5px] leading-relaxed text-2">{a.detail}</p>
+
+          <div className="mt-auto w-full pt-4">
+            {owned ? (
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#7ddc9a]">
+                <Trophy size={14} /> Earned · +{a.xp} XP
+              </div>
+            ) : (
+              <GlassButton
+                size="sm"
+                variant="secondary"
+                full
+                iconLeft={<Zap size={14} />}
+                onClick={() => {
+                  onUnlock()
+                  setBurst(true)
+                  window.setTimeout(() => setBurst(false), 1200)
+                }}
+              >
+                Unlock (demo)
+              </GlassButton>
+            )}
+          </div>
+        </GlassCard>
+      </motion.div>
+    </motion.div>
+  )
+}
+
 export default function Achievements() {
   const { xp, unlocked, unlock, addXp } = useApp()
   const lvl = useMemo(() => levelFor(xp), [xp])
@@ -181,60 +298,24 @@ export default function Achievements() {
 
       {/* badge grid */}
       <div className="flex flex-col gap-5">
-        <SectionHeading eyebrow="Collection" title="Achievement badges" />
+        <SectionHeading
+          eyebrow="Gallery"
+          title="The collectible cabinet"
+          sub="Each badge is a physical object milled from the five-block Fireblaze geometry and cast in a distinct material. Move your pointer over one to inspect it."
+        />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {ACHIEVEMENTS.map((a, i) => {
+          {ACHIEVEMENTS.map((a) => {
             const owned = unlocked.includes(a.id)
             return (
-              <motion.div
+              <BadgeCard
                 key={a.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
-              >
-                <GlassCard interactive className="flex h-full flex-col items-center p-6 text-center">
-                  <div className="relative">
-                    <BlazeBadge tone={a.tone} material={a.material} size={112} locked={!owned} />
-                    {!owned && (
-                      <span className="absolute bottom-0 right-0 grid h-8 w-8 place-items-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface)] text-3">
-                        <Lock size={14} />
-                      </span>
-                    )}
-                    {owned && (
-                      <span className="absolute bottom-0 right-0 grid h-8 w-8 place-items-center rounded-full bg-[#7ddc9a] text-[#08301c]">
-                        <CheckCircle2 size={15} />
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-4 font-display text-[14.5px] font-bold text-1">{a.title}</div>
-                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-3">
-                    {a.level} · {a.material}
-                  </div>
-                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-2">{a.detail}</p>
-
-                  <div className="mt-auto w-full pt-4">
-                    {owned ? (
-                      <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#7ddc9a]">
-                        <Trophy size={14} /> Earned · +{a.xp} XP
-                      </div>
-                    ) : (
-                      <GlassButton
-                        size="sm"
-                        variant="secondary"
-                        full
-                        iconLeft={<Zap size={14} />}
-                        onClick={() => {
-                          unlock(a.id)
-                          addXp(a.xp)
-                        }}
-                      >
-                        Unlock (demo)
-                      </GlassButton>
-                    )}
-                  </div>
-                </GlassCard>
-              </motion.div>
+                a={a}
+                owned={owned}
+                onUnlock={() => {
+                  unlock(a.id)
+                  addXp(a.xp)
+                }}
+              />
             )
           })}
         </div>

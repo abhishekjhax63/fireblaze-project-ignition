@@ -2,29 +2,71 @@ import type { ElementType, ReactNode } from 'react'
 import { cn, seedIndex } from '@/lib/cn'
 
 /* ---------------------------------------------------------- GlassCard */
+type Shape = 'panel' | 'plate' | 'capsule'
+
+const SHAPES: Record<Shape, string> = {
+  panel: 'rounded-3xl',
+  // asymmetric editorial plate — one soft-cut corner
+  plate: 'rounded-[2rem] [border-bottom-right-radius:0.6rem]',
+  capsule: 'rounded-full',
+}
+
 export function GlassCard({
   children,
   className,
   interactive,
   strong,
+  shape = 'panel',
+  sheen = true,
   as: Tag = 'div',
 }: {
   children: ReactNode
   className?: string
   interactive?: boolean
   strong?: boolean
+  shape?: Shape
+  /** travelling specular streak across the surface */
+  sheen?: boolean
   as?: ElementType
 }) {
   return (
     <Tag
       className={cn(
         strong ? 'glass-strong' : 'glass',
-        'edge-light relative overflow-hidden rounded-3xl',
+        'group/blaze relative overflow-hidden',
+        SHAPES[shape],
         interactive &&
           'transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--hairline-strong)]',
         className,
       )}
     >
+      {/* travelling specular streak — reads as light moving over glass */}
+      {sheen && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 -left-1/3 -z-10 w-1/3 -skew-x-12 bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--glass-highlight)_60%,transparent),transparent)] opacity-0 transition-opacity duration-300 group-hover/blaze:opacity-100 group-hover/blaze:animate-[light-sweep_1.6s_ease-out]"
+        />
+      )}
+      {children}
+    </Tag>
+  )
+}
+
+/* ---------------------------------------------------------- BlazePanel
+   Asymmetric editorial information plate with a molten top channel. */
+export function BlazePanel({
+  children,
+  className,
+  molten = true,
+  as: Tag = 'div',
+}: {
+  children: ReactNode
+  className?: string
+  molten?: boolean
+  as?: ElementType
+}) {
+  return (
+    <Tag className={cn('blaze-plate overflow-hidden', molten && 'molten-channel', className)}>
       {children}
     </Tag>
   )
@@ -42,14 +84,15 @@ export function Chip({
 }) {
   const tones = {
     default: 'bg-[var(--glass-bg)] text-2 border-[var(--glass-border)]',
-    blaze: 'bg-[rgba(255,129,40,.14)] text-[#ffb16b] border-[rgba(255,129,40,.3)]',
+    blaze:
+      'bg-[linear-gradient(180deg,rgba(255,177,107,.2),rgba(232,93,22,.14))] text-[#ffc08a] border-[rgba(255,129,40,.34)]',
     outline: 'bg-transparent text-2 border-[var(--hairline-strong)]',
     muted: 'bg-[var(--hairline)] text-3 border-transparent',
   }
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em]',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em] backdrop-blur-sm',
         tones[tone],
         className,
       )}
@@ -78,23 +121,31 @@ export function Progress({
   className?: string
   tone?: 'blaze' | 'crystal'
 }) {
+  const pct = Math.max(0, Math.min(100, value))
   return (
     <div
-      className={cn('h-1.5 w-full overflow-hidden rounded-full bg-[var(--hairline-strong)]', className)}
+      className={cn(
+        'relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--hairline-strong)]',
+        className,
+      )}
       role="progressbar"
-      aria-valuenow={Math.round(value)}
+      aria-valuenow={Math.round(pct)}
       aria-valuemin={0}
       aria-valuemax={100}
     >
       <div
         className={cn(
-          'h-full rounded-full transition-[width] duration-700 ease-out',
+          'relative h-full rounded-full transition-[width] duration-700 ease-out',
           tone === 'blaze'
-            ? 'bg-[linear-gradient(90deg,#FFB16B,#FF8128)]'
+            ? 'bg-[linear-gradient(90deg,#FFB16B,#FF8128)] shadow-[0_0_12px_rgba(255,129,40,.7)]'
             : 'bg-[var(--text-1)]',
         )}
-        style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
-      />
+        style={{ width: `${pct}%` }}
+      >
+        {tone === 'blaze' && (
+          <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-[#ffd9b3] shadow-[0_0_12px_3px_rgba(255,129,40,.9)]" />
+        )}
+      </div>
     </div>
   )
 }
@@ -114,9 +165,33 @@ export function Ring({
   const c = 2 * Math.PI * r
   const dash = (c * Math.max(0, Math.min(100, value))) / 100
   return (
-    <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--hairline-strong)" strokeWidth={stroke} />
+    <div
+      className="relative inline-grid place-items-center"
+      style={{ width: size, height: size }}
+    >
+      <svg width={size} height={size} className="-rotate-90 overflow-visible">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FFD9B3" />
+            <stop offset="55%" stopColor="#FF8128" />
+            <stop offset="100%" stopColor="#E85D16" />
+          </linearGradient>
+          <filter id="ringGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--hairline-strong)"
+          strokeWidth={stroke}
+        />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -126,14 +201,9 @@ export function Ring({
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={`${dash} ${c}`}
+          filter="url(#ringGlow)"
           className="transition-[stroke-dasharray] duration-700"
         />
-        <defs>
-          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFB16B" />
-            <stop offset="100%" stopColor="#E85D16" />
-          </linearGradient>
-        </defs>
       </svg>
       <span className="absolute grid place-items-center">{children}</span>
     </div>
@@ -155,7 +225,13 @@ export function SectionHeading({
   className?: string
 }) {
   return (
-    <div className={cn(align === 'center' && 'text-center mx-auto max-w-2xl', 'max-w-3xl', className)}>
+    <div
+      className={cn(
+        align === 'center' && 'mx-auto max-w-2xl text-center',
+        'max-w-3xl',
+        className,
+      )}
+    >
       {eyebrow && (
         <div
           className={cn(
@@ -163,11 +239,11 @@ export function SectionHeading({
             align === 'center' && 'justify-center',
           )}
         >
-          <span className="h-px w-6 bg-[rgba(255,129,40,.5)]" />
+          <span className="h-px w-6 bg-[linear-gradient(90deg,transparent,#ff8128)]" />
           {eyebrow}
         </div>
       )}
-      <h2 className="font-display text-[clamp(1.6rem,5.4vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.02em] text-1">
+      <h2 className="font-display text-[clamp(1.6rem,5.4vw,2.6rem)] font-bold leading-[1.06] tracking-[-0.025em] text-1 text-sculpt">
         {title}
       </h2>
       {sub && <p className="mt-3 text-[15px] leading-relaxed text-2 sm:text-base">{sub}</p>}
@@ -187,7 +263,9 @@ export function Stat({
 }) {
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <div className="font-display text-2xl font-bold tracking-[-0.02em] text-1 sm:text-3xl">{value}</div>
+      <div className="font-display text-2xl font-bold tracking-[-0.02em] text-1 sm:text-3xl">
+        {value}
+      </div>
       <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-3">{label}</div>
     </div>
   )
@@ -234,7 +312,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        'inline-grid shrink-0 place-items-center rounded-full font-display font-bold text-[#1a0d02]',
+        'relative inline-grid shrink-0 place-items-center rounded-full font-display font-bold text-[#1a0d02]',
         className,
       )}
       style={{
@@ -242,9 +320,12 @@ export function Avatar({
         height: size,
         fontSize: size * 0.36,
         background: `linear-gradient(140deg, ${a}, ${b})`,
+        boxShadow: `0 0 0 1px rgba(255,255,255,.28) inset, 0 6px 16px -8px ${a}`,
       }}
       aria-hidden
     >
+      {/* crystal rim */}
+      <span className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/25" />
       {initials}
     </span>
   )
@@ -267,7 +348,7 @@ export function Segmented<T extends string>({
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--glass-bg)] p-1',
+        'glass inline-flex items-center gap-1 rounded-full p-1',
         className,
       )}
       role="tablist"
@@ -284,7 +365,7 @@ export function Segmented<T extends string>({
               'inline-flex items-center gap-1.5 rounded-full font-semibold transition-all duration-300',
               size === 'sm' ? 'px-3 py-1.5 text-[12px]' : 'px-4 py-2 text-[13px]',
               active
-                ? 'bg-[linear-gradient(180deg,#FFB16B,#FF8128_60%,#E85D16)] text-[#1a0d02] shadow-[0_8px_20px_-10px_rgba(255,129,40,.8)]'
+                ? 'bg-[linear-gradient(180deg,#FFD9B3,#FF8128_52%,#E85D16)] text-[#2a1405] shadow-[0_1px_0_rgba(255,255,255,.5)_inset,0_10px_24px_-12px_rgba(255,129,40,.9)]'
                 : 'text-2 hover:text-1',
             )}
           >

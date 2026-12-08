@@ -25,6 +25,7 @@ import {
   Segmented,
 } from '@/components/ui/primitives'
 import { CourseArt } from '@/components/cards/CourseCard'
+import { TechTag, techKeyFor } from '@/components/ui/TechIcon'
 import { courseLessons, getCourse } from '@/data/fireblaze'
 import { useApp } from '@/store/app'
 import { cn } from '@/lib/cn'
@@ -76,7 +77,7 @@ export default function CourseDetail() {
               <Chip tone="blaze">{course.category}</Chip>
               {course.tag && <Chip tone="muted">{course.tag}</Chip>}
             </div>
-            <h1 className="mt-4 font-display text-[clamp(1.5rem,5.2vw,2.3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-1">
+            <h1 className="mt-4 font-display text-[clamp(1.5rem,5.2vw,2.3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-sculpt">
               {course.title}
             </h1>
             <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-2">{course.summary}</p>
@@ -94,12 +95,17 @@ export default function CourseDetail() {
               <span className="font-mono text-[11.5px] text-[#ffb16b]">{course.fee}</span>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {course.tech.map((t) => (
-                <Chip key={t} tone="outline">
-                  {t}
-                </Chip>
-              ))}
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              {course.tech.map((t) => {
+                const key = techKeyFor(t)
+                return key ? (
+                  <TechTag key={t} name={key} />
+                ) : (
+                  <Chip key={t} tone="outline">
+                    {t}
+                  </Chip>
+                )
+              })}
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">

@@ -22,17 +22,22 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 const sizes: Record<Size, string> = {
   sm: 'h-9 px-4 text-[13px] rounded-xl gap-1.5',
   md: 'h-11 px-5 text-sm rounded-2xl gap-2',
-  lg: 'h-14 px-7 text-[15px] rounded-3xl gap-2.5',
+  lg: 'h-14 px-7 text-[15px] rounded-[1.4rem] gap-2.5',
 }
 
+/* Surfaces are composed of layered gradients so each control reads as a
+   physical object: convex base, top specular arc, internal molten glow,
+   metallic rim, and a moving light sweep. */
 const variants: Record<Variant, string> = {
   primary:
-    'text-[#1a0d02] bg-[linear-gradient(180deg,#FFB16B,#FF8128_46%,#E85D16)] shadow-[0_1px_0_rgba(255,255,255,.5)_inset,0_-2px_0_rgba(120,40,0,.35)_inset,0_14px_30px_-12px_rgba(255,129,40,.75)] hover:brightness-[1.04]',
+    'text-[#2a1405] bg-[linear-gradient(180deg,#FFD9B3_0%,#FF9E4A_34%,#FF8128_62%,#E85D16_100%)] ' +
+    'shadow-[0_1px_0_rgba(255,255,255,.65)_inset,0_-3px_8px_rgba(150,60,0,.45)_inset,0_10px_26px_-10px_rgba(255,129,40,.9),0_2px_6px_-2px_rgba(0,0,0,.4)] ' +
+    'hover:brightness-[1.05]',
   secondary:
-    'text-1 glass edge-light hover:bg-[var(--glass-bg-2)] border-[var(--glass-border)]',
-  ghost: 'text-2 hover:text-1 hover:bg-[var(--glass-bg)] border-transparent',
+    'text-1 glass edge-light hover:border-[rgba(255,129,40,.4)] hover:shadow-[0_0_0_1px_rgba(255,129,40,.25)_inset,0_16px_36px_-18px_var(--glow)]',
+  ghost: 'text-2 hover:text-1 border-transparent hover:bg-[var(--glass-bg)]',
   destructive:
-    'text-[#2a0a0a] bg-[linear-gradient(180deg,#ff9a8a,#e5484d_55%,#c62828)] shadow-[0_1px_0_rgba(255,255,255,.4)_inset,0_14px_30px_-14px_rgba(229,72,77,.7)]',
+    'text-[#2a0a0a] bg-[linear-gradient(180deg,#ffb0a2,#e5484d_58%,#c62828)] shadow-[0_1px_0_rgba(255,255,255,.45)_inset,0_-2px_6px_rgba(120,0,0,.4)_inset,0_14px_30px_-14px_rgba(229,72,77,.75)]',
   subtle:
     'text-1 bg-[var(--hairline)] hover:bg-[var(--hairline-strong)] border-transparent',
 }
@@ -65,12 +70,13 @@ export const GlassButton = forwardRef<HTMLButtonElement, Props>(function GlassBu
         const r = e.currentTarget.getBoundingClientRect()
         const id = Date.now()
         setRipples((p) => [...p, { id, x: e.clientX - r.left, y: e.clientY - r.top }])
-        setTimeout(() => setRipples((p) => p.filter((x) => x.id !== id)), 650)
+        setTimeout(() => setRipples((p) => p.filter((x) => x.id !== id)), 700)
         onClick?.(e)
       }}
       className={cn(
-        'relative isolate inline-flex select-none items-center justify-center overflow-hidden font-semibold tracking-[-0.01em]',
-        'transition-[transform,filter,background-color,box-shadow,color] duration-200 active:translate-y-[1px] active:brightness-[0.97]',
+        'relative isolate inline-flex select-none items-center justify-center overflow-hidden border border-transparent font-semibold tracking-[-0.01em]',
+        'transition-[transform,filter,background-color,box-shadow,color,border-color] duration-[180ms] ease-out',
+        'active:translate-y-[1.5px] active:scale-[.985] active:brightness-[.97]',
         'disabled:pointer-events-none disabled:opacity-45',
         sizes[size],
         variants[variant],
@@ -79,17 +85,32 @@ export const GlassButton = forwardRef<HTMLButtonElement, Props>(function GlassBu
       )}
       {...rest}
     >
-      {/* moving sheen on primary */}
+      {/* convex top specular arc */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-1/2 rounded-[inherit] bg-[linear-gradient(180deg,rgba(255,255,255,.42),transparent)] opacity-90"
+      />
+      {/* internal illumination band at the base */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-2 bottom-0 -z-10 h-1/3 rounded-[inherit] bg-[radial-gradient(70%_120%_at_50%_140%,rgba(255,255,255,.35),transparent_70%)]"
+      />
+      {/* moving light sweep — communicates a live, physical surface */}
       {variant === 'primary' && !disabled && !loading && (
-        <span className="pointer-events-none absolute inset-0 -z-10 opacity-70">
-          <span className="absolute -inset-y-2 left-0 w-1/3 bg-white/25 blur-md animate-sheen" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+          <span className="absolute inset-y-[-40%] left-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)] blur-[2px] animate-[light-sweep_3.6s_ease-in-out_infinite]" />
         </span>
       )}
+      {/* internal energy ripple on tap */}
       {ripples.map((r) => (
         <span
           key={r.id}
-          className="pointer-events-none absolute -z-10 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/35"
-          style={{ left: r.x, top: r.y, animation: 'rise-in .6s ease-out', opacity: 0 }}
+          className="pointer-events-none absolute -z-10 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.6),transparent_65%)]"
+          style={{
+            left: r.x,
+            top: r.y,
+            animation: 'ripple-out .7s cubic-bezier(.22,1,.36,1) forwards',
+          }}
         />
       ))}
       {loading ? (

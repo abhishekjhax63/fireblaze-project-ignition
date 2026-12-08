@@ -11,10 +11,25 @@ import {
   Segmented,
 } from '@/components/ui/primitives'
 import { CourseCard } from '@/components/cards/CourseCard'
+import { TechIcon, type TechKey } from '@/components/ui/TechIcon'
 import { SkillUniverse } from '@/components/three/SkillUniverse'
 import { COURSES, COURSE_CATEGORIES, SKILL_NODES } from '@/data/fireblaze'
 import { useApp } from '@/store/app'
 import { cn } from '@/lib/cn'
+
+/* ---------------------------------------------------------- Disciplines */
+const DISCIPLINES: { key: TechKey; label: string }[] = [
+  { key: 'ai', label: 'Artificial Intelligence' },
+  { key: 'python', label: 'Python' },
+  { key: 'web', label: 'Web Development' },
+  { key: 'data', label: 'Data Science' },
+  { key: 'cloud', label: 'Cloud Computing' },
+  { key: 'ml', label: 'Machine Learning' },
+  { key: 'hackathons', label: 'Hackathons' },
+  { key: 'community', label: 'Community' },
+  { key: 'achievements', label: 'Achievements' },
+  { key: 'career', label: 'Career' },
+]
 
 /* ---------------------------------------------------------- Skill Universe */
 function SkillSection() {
@@ -208,6 +223,21 @@ export default function Learn() {
           </a>
         </div>
       </GlassCard>
+
+      {/* disciplines */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {DISCIPLINES.map(({ key, label }) => (
+          <GlassCard
+            key={key}
+            shape="panel"
+            interactive
+            className="flex items-center gap-3 p-3.5"
+          >
+            <TechIcon name={key} size="md" />
+            <span className="text-[12.5px] font-semibold leading-tight text-1">{label}</span>
+          </GlassCard>
+        ))}
+      </div>
 
       {/* filters */}
       <div className="flex flex-col gap-4">
