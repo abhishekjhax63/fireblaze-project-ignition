@@ -15,6 +15,9 @@ dist-ssr
 # Tooling artifacts
 .trae-html-share-packages
 
+# Local visual-QC captures (not part of the app)
+qa-screenshots
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
