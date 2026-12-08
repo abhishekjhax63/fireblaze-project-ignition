@@ -58,13 +58,19 @@
   --metal-1: rgba(255, 255, 255, 0.24);
   --metal-2: rgba(255, 121, 31, 0.34);
 
-  /* --- depth --- */
+  /* --- depth ---
+     Each surface carries a real extruded edge: a lit top rim, a cut
+     edge just below the border and the thickness itself in shadow.
+     Nothing here is a flat drop shadow. */
+  --edge-rim: 0 1px 0 0 rgba(255, 255, 255, 0.09) inset,
+    0 -2px 6px -2px rgba(255, 255, 255, 0.05) inset;
+  --edge-cut: 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 2px 0 0 rgba(0, 0, 0, 0.55);
+  --edge-cut-lifted: 0 2px 0 0 rgba(255, 255, 255, 0.07), 0 5px 0 0 rgba(0, 0, 0, 0.6);
+
   --shadow-soft: 0 30px 60px -34px rgba(0, 0, 0, 0.85);
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
-    0 30px 58px -34px rgba(0, 0, 0, 0.9);
+  --shadow-card: var(--edge-rim), var(--edge-cut), 0 26px 52px -30px rgba(0, 0, 0, 0.92);
   --shadow-lift: 0 18px 34px -18px rgba(255, 121, 31, 0.5);
-  --shadow-charcoal: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
-    0 36px 64px -34px rgba(0, 0, 0, 0.95);
+  --shadow-charcoal: var(--edge-rim), var(--edge-cut-lifted), 0 34px 62px -32px rgba(0, 0, 0, 0.95);
 
   --glow: rgba(255, 121, 31, 0.34);
   --glow-strong: rgba(255, 69, 0, 0.52);
@@ -643,6 +649,76 @@ body {
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  /* ---------- Interactive depth (spec §2) ----------
+     A surface that tilts toward the pointer. Transform-only, so the
+     whole effect stays on the GPU compositor. */
+  .depth-card {
+    transform-style: flat;
+    transition:
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .depth-card[data-lifted='true'] {
+    box-shadow: var(--edge-rim), var(--edge-cut-lifted), 0 40px 70px -32px rgba(0, 0, 0, 0.95);
+  }
+  .charcoal-plate.depth-card[data-lifted='true'] {
+    box-shadow:
+      var(--edge-rim),
+      var(--edge-cut-lifted),
+      0 46px 78px -34px rgba(0, 0, 0, 1),
+      0 0 60px -34px rgba(255, 121, 31, 0.5);
+  }
+
+  /* specular sheet that follows the pointer across the glass */
+  .depth-specular {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    mix-blend-mode: screen;
+    background: radial-gradient(
+      40% 40% at var(--depth-mx, 50%) var(--depth-my, 0%),
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.045) 40%,
+      transparent 70%
+    );
+  }
+  .depth-card[data-lifted='true'] .depth-specular {
+    opacity: 1;
+  }
+
+  /* ---------- Orange energy flow ----------
+     A pulse of molten light that travels along the top edge of a selected
+     component. Used sparingly — only on focused surfaces.
+
+     Drawn as a real child element rather than a pseudo-element so it can
+     never collide with a material's own ::before / ::after rim, and the
+     light travels by moving its own background instead of translating
+     past the card edge, so no parent clipping is required. */
+  .energy-pulse {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 3;
+    border-radius: inherit;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 34%,
+      #ff4500 42%,
+      #ffc28a 49%,
+      #ff791f 56%,
+      transparent 64%,
+      transparent 100%
+    );
+    background-size: 260% 100%;
+    background-repeat: no-repeat;
+    animation: energy-run 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
 }
 
 /* ============================================================
@@ -716,6 +792,24 @@ body {
   }
   100% {
     transform: translateY(0) scale(1);
+  }
+}
+
+/* molten pulse travelling along a selected component's top edge */
+@keyframes energy-run {
+  0% {
+    background-position: 130% 0;
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -30% 0;
+    opacity: 0;
   }
 }
 

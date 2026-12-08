@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { Clock, Signal, ArrowUpRight } from 'lucide-react'
 import type { Course } from '@/data/fireblaze'
 import { Chip, Progress } from '@/components/ui/primitives'
+import { DepthSurface } from '@/components/ui/DepthSurface'
 import { cn } from '@/lib/cn'
 
 /* ------------------------------------------------------------
@@ -119,55 +120,58 @@ export function CourseCard({
   className?: string
 }) {
   return (
-    <NavLink
-      to={`/courses/${course.id}`}
-      className={cn(
-        'glass edge-light group relative flex flex-col gap-3 rounded-3xl p-3 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--hairline-strong)]',
-        className,
-      )}
+    <DepthSurface
+      surface="glass"
+      tilt={5}
+      className={cn('edge-light group rounded-3xl hover:border-[var(--hairline-strong)]', className)}
     >
-      <CourseArt category={course.category} />
-      <div className="flex flex-1 flex-col px-1 pb-1">
-        <div className="flex items-center gap-2">
-          <Chip tone="blaze">{course.category}</Chip>
-          {course.tag && <Chip tone="muted">{course.tag}</Chip>}
-        </div>
-        <h3 className="mt-2.5 font-display text-[15px] font-bold leading-snug tracking-[-0.01em] text-1">
-          {course.short}
-        </h3>
-        <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-2">{course.summary}</p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11.5px] text-3">
-          <span className="inline-flex items-center gap-1">
-            <Signal size={12} /> {course.difficulty}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Clock size={12} /> {course.duration}
-          </span>
-          <span className="font-mono text-[11px] text-[var(--accent-ink)]">{course.fee}</span>
-        </div>
-
-        {typeof progress === 'number' && (
-          <div className="mt-3">
-            <div className="mb-1.5 flex justify-between text-[11px] text-3">
-              <span>Progress</span>
-              <span className="font-mono">{Math.round(progress)}%</span>
-            </div>
-            <Progress value={progress} />
+      <NavLink
+        to={`/courses/${course.id}`}
+        className="flex flex-col gap-3 rounded-3xl p-3 transition-transform duration-300 hover:-translate-y-1"
+      >
+        <CourseArt category={course.category} />
+        <div className="flex flex-1 flex-col px-1 pb-1">
+          <div className="flex items-center gap-2">
+            <Chip tone="blaze">{course.category}</Chip>
+            {course.tag && <Chip tone="muted">{course.tag}</Chip>}
           </div>
-        )}
+          <h3 className="mt-2.5 font-display text-[15px] font-bold leading-snug tracking-[-0.01em] text-1">
+            {course.short}
+          </h3>
+          <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-2">{course.summary}</p>
 
-        <div className="mt-3 flex items-center justify-between border-t border-[var(--hairline)] pt-3">
-          <span className="text-[11.5px] text-3">{course.mode}</span>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-accent">
-            View course
-            <ArrowUpRight
-              size={13}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </span>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11.5px] text-3">
+            <span className="inline-flex items-center gap-1">
+              <Signal size={12} /> {course.difficulty}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Clock size={12} /> {course.duration}
+            </span>
+            <span className="font-mono text-[11px] text-[var(--accent-ink)]">{course.fee}</span>
+          </div>
+
+          {typeof progress === 'number' && (
+            <div className="mt-3">
+              <div className="mb-1.5 flex justify-between text-[11px] text-3">
+                <span>Progress</span>
+                <span className="font-mono">{Math.round(progress)}%</span>
+              </div>
+              <Progress value={progress} />
+            </div>
+          )}
+
+          <div className="mt-3 flex items-center justify-between border-t border-[var(--hairline)] pt-3">
+            <span className="text-[11.5px] text-3">{course.mode}</span>
+            <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-accent">
+              View course
+              <ArrowUpRight
+                size={13}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </span>
+          </div>
         </div>
-      </div>
-    </NavLink>
+      </NavLink>
+    </DepthSurface>
   )
 }

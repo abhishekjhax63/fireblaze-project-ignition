@@ -14,6 +14,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { GlassButton } from '@/components/ui/GlassButton'
+import { DepthSurface } from '@/components/ui/DepthSurface'
 import { Chip, SampleBadge } from '@/components/ui/primitives'
 import { TechTag, techKeyFor, type TechKey } from '@/components/ui/TechIcon'
 import {
@@ -113,22 +114,28 @@ function QuickTile({
   onClick: () => void
 }) {
   return (
-    <motion.button
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-      onClick={onClick}
-      className="obsidian-glass edge-light group/q flex items-center gap-3 rounded-2xl p-3 text-left transition-colors hover:border-[rgba(255,121,31,.35)]"
+    <DepthSurface
+      surface="obsidian-glass"
+      tilt={7}
+      className="edge-light group/q rounded-2xl hover:border-[rgba(255,121,31,.35)]"
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center">{icon}</span>
-      <span className="min-w-0">
-        <span className="block truncate text-[13px] font-semibold text-1">{label}</span>
-        <span className="block truncate text-[11px] text-3">{sub}</span>
-      </span>
-      <ArrowUpRight
-        size={14}
-        className="ml-auto shrink-0 text-3 opacity-0 transition-opacity group-hover/q:opacity-100"
-      />
-    </motion.button>
+      <motion.button
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+        onClick={onClick}
+        className="flex h-full w-full items-center gap-3 rounded-2xl p-3 text-left"
+      >
+        <span className="grid h-10 w-10 shrink-0 place-items-center">{icon}</span>
+        <span className="min-w-0">
+          <span className="block truncate text-[13px] font-semibold text-1">{label}</span>
+          <span className="block truncate text-[11px] text-3">{sub}</span>
+        </span>
+        <ArrowUpRight
+          size={14}
+          className="absolute right-2.5 top-2.5 text-3 opacity-0 transition-opacity group-hover/q:opacity-100"
+        />
+      </motion.button>
+    </DepthSurface>
   )
 }
 
@@ -203,7 +210,12 @@ export default function Dashboard() {
       {/* ============================================ signature composition */}
       <div className="grid gap-4 lg:grid-cols-12">
         {/* ---------------- featured: Continue learning */}
-        <section className="charcoal-plate relative flex flex-col overflow-hidden lg:col-span-7">
+        <DepthSurface
+          surface="charcoal-plate"
+          energy
+          tilt={5}
+          className="flex flex-col overflow-hidden lg:col-span-7"
+        >
           <div className="relative h-[188px] shrink-0 overflow-hidden sm:h-[236px]">
             <FeatureObject className="absolute inset-0" />
             {/* fade the object into the plate */}
@@ -265,10 +277,14 @@ export default function Dashboard() {
               </NavLink>
             </div>
           </div>
-        </section>
+        </DepthSurface>
 
         {/* ---------------- activity module: streak + XP + week + challenge */}
-        <section className="obsidian-glass relative flex flex-col overflow-hidden rounded-3xl lg:col-span-5">
+        <DepthSurface
+          surface="obsidian-glass"
+          tilt={4}
+          className="flex flex-col overflow-hidden rounded-3xl lg:col-span-5"
+        >
           <div className="flex items-center justify-between gap-2 px-4 pt-4 sm:px-5 sm:pt-5">
             <h2 className="font-display text-[15px] font-bold text-1">Your activity</h2>
             <SampleBadge label="Sample" />
@@ -384,7 +400,7 @@ export default function Dashboard() {
               className="shrink-0 text-3 transition-transform group-hover/ch:translate-x-0.5"
             />
           </NavLink>
-        </section>
+        </DepthSurface>
       </div>
 
       {/* ---------------------------------------------------- compact stat strip */}
@@ -395,9 +411,11 @@ export default function Dashboard() {
           { icon: <CodeBrackets size={24} />, label: 'Challenges solved', value: `${solvedChallenges.length}` },
           { icon: <SculptCertificate size={24} />, label: 'Lessons complete', value: `${doneCount}` },
         ].map((s) => (
-          <div
+          <DepthSurface
             key={s.label}
-            className="flex items-center gap-3 rounded-2xl border border-[var(--hairline)] px-3.5 py-3"
+            surface="blaze-plate"
+            tilt={5}
+            className="flex items-center gap-3 rounded-2xl px-3.5 py-3"
           >
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] text-accent">
               {s.icon}
@@ -410,7 +428,7 @@ export default function Dashboard() {
                 {s.label}
               </span>
             </span>
-          </div>
+          </DepthSurface>
         ))}
       </div>
 
@@ -420,7 +438,7 @@ export default function Dashboard() {
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-[15px] font-bold text-1">Quick access</h2>
           </div>
-          <div className="grid grid-cols-1 gap-2.5 xs:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 xs:grid-cols-2 xl:grid-cols-2">
             {QUICK.map((q) => (
               <QuickTile key={q.label} {...q} />
             ))}
@@ -437,7 +455,12 @@ export default function Dashboard() {
             {upcoming.map((h) => {
               const date = h.timeline[0]?.date ?? h.duration
               return (
-                <div key={h.id} className="obsidian-glass edge-light rounded-3xl p-4">
+                <DepthSurface
+                  key={h.id}
+                  surface="obsidian-glass"
+                  tilt={5}
+                  className="edge-light rounded-3xl p-4"
+                >
                   <NavLink to={`/hackathons/${h.id}`} className="flex items-start gap-3">
                     <span className="grid h-11 w-11 shrink-0 place-items-center">
                       <SculptTrophy size={30} />
@@ -476,7 +499,7 @@ export default function Dashboard() {
                       Register
                     </GlassButton>
                   </div>
-                </div>
+                </DepthSurface>
               )
             })}
             {upcoming.length === 0 && (
