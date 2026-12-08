@@ -53,7 +53,7 @@ function EnergyTrails() {
       </bufferGeometry>
       <pointsMaterial
         size={0.016}
-        color="#ffcf9a"
+        color="#ffc28a"
         transparent
         opacity={0.55}
         depthWrite={false}
@@ -86,14 +86,14 @@ function CrystalBlock({
     <group position={t.position}>
       {/* white ceramic core */}
       <RoundedBox args={[w * 0.84, h * 0.84, d * 0.9]} radius={0.012} smoothness={3}>
-        <meshStandardMaterial color="#fdf6ee" roughness={0.42} metalness={0.04} />
+        <meshStandardMaterial color="#f8f9fc" roughness={0.42} metalness={0.04} />
       </RoundedBox>
 
       {/* molten orange light bar running through the core */}
       <group ref={moltenRef}>
         <mesh position={[0, -h * 0.16, 0]}>
           <boxGeometry args={[w * 0.9, h * 0.2, d * 0.5]} />
-          <meshBasicMaterial color="#ff8128" toneMapped={false} />
+          <meshBasicMaterial color="#ff791f" toneMapped={false} />
         </mesh>
       </group>
 
@@ -111,13 +111,13 @@ function CrystalBlock({
             distortion={0.14}
             distortionScale={0.24}
             temporalDistortion={0.06}
-            color="#fff3e6"
-            attenuationColor="#ffb16b"
+            color="#f8f9fc"
+            attenuationColor="#ffc28a"
             attenuationDistance={2.4}
           />
         ) : (
           <meshPhysicalMaterial
-            color="#fff3e6"
+            color="#f8f9fc"
             roughness={0.08}
             metalness={0.1}
             clearcoat={1}
@@ -192,21 +192,21 @@ export function HeroSculpture({
       <Environment resolution={128}>
         <Lightformer
           intensity={2.4}
-          color="#fff1e2"
+          color="#f8f9fc"
           position={[0, 4, 2]}
           scale={[10, 4, 1]}
           form="rect"
         />
         <Lightformer
           intensity={3.2}
-          color="#ff9d4d"
+          color="#ff791f"
           position={[-5, 1, 2]}
           scale={[6, 6, 1]}
           form="rect"
         />
         <Lightformer
           intensity={1.6}
-          color="#e85d16"
+          color="#ff4500"
           position={[6, -1, 1]}
           scale={[6, 6, 1]}
           form="rect"
@@ -220,10 +220,10 @@ export function HeroSculpture({
         />
       </Environment>
 
-      <ambientLight intensity={0.35} color="#ffd9b8" />
-      <directionalLight position={[4, 6, 5]} intensity={1.4} color="#fff1e2" />
-      <pointLight position={[-4, -2, 3]} intensity={16} color="#ff8128" distance={16} />
-      <pointLight position={[0, -3.4, 2]} intensity={7} color="#ffb16b" distance={12} />
+      <ambientLight intensity={0.35} color="#ffc28a" />
+      <directionalLight position={[4, 6, 5]} intensity={1.4} color="#f8f9fc" />
+      <pointLight position={[-4, -2, 3]} intensity={16} color="#ff791f" distance={16} />
+      <pointLight position={[0, -3.4, 2]} intensity={7} color="#ffc28a" distance={12} />
 
       <Sculpture reduce={reduce} zoom={zoom} />
 

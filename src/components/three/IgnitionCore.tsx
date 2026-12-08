@@ -34,7 +34,7 @@ function CoreRings() {
       {[1.9, 2.35].map((r, i) => (
         <mesh key={r} rotation={[Math.PI / 2.2 + i * 0.5, i * 0.6, 0]}>
           <torusGeometry args={[r, 0.006, 8, 80]} />
-          <meshBasicMaterial color="#ffb16b" transparent opacity={0.35 - i * 0.1} />
+          <meshBasicMaterial color="#ffc28a" transparent opacity={0.35 - i * 0.1} />
         </mesh>
       ))}
     </group>
@@ -54,8 +54,8 @@ function Nucleus() {
     <mesh ref={ref}>
       <sphereGeometry args={[0.52, 32, 32]} />
       <meshStandardMaterial
-        color="#e85d16"
-        emissive="#ff8128"
+        color="#ff4500"
+        emissive="#ff791f"
         emissiveIntensity={2}
         transparent
         opacity={0.32}
@@ -114,8 +114,8 @@ function Core({ lit, assembled }: { lit: string[]; assembled: boolean }) {
       <mesh>
         <icosahedronGeometry args={[0.42, 2]} />
         <meshStandardMaterial
-          color="#ff8128"
-          emissive="#ff8128"
+          color="#ff791f"
+          emissive="#ff791f"
           emissiveIntensity={2.6}
           roughness={0.2}
           metalness={0.1}
@@ -142,14 +142,14 @@ function Core({ lit, assembled }: { lit: string[]; assembled: boolean }) {
               smoothness={3}
             >
               <meshStandardMaterial
-                color={on ? '#ff8128' : '#b9b3ad'}
-                emissive={on ? '#ff8128' : '#000000'}
+                color={on ? '#ff791f' : '#a1a1aa'}
+                emissive={on ? '#ff791f' : '#000000'}
                 emissiveIntensity={on ? 1.5 : 0}
                 metalness={0.6}
                 roughness={0.2}
               />
             </RoundedBox>
-            {on && <pointLight color="#ff8128" intensity={2.6} distance={2.4} />}
+            {on && <pointLight color="#ff791f" intensity={2.6} distance={2.4} />}
           </group>
         )
       })}
@@ -157,7 +157,7 @@ function Core({ lit, assembled }: { lit: string[]; assembled: boolean }) {
       <CoreRings />
       <mesh position={[0, -1.6, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[2.3, 48]} />
-        <meshBasicMaterial color="#ff8128" transparent opacity={0.05} depthWrite={false} />
+        <meshBasicMaterial color="#ff791f" transparent opacity={0.05} depthWrite={false} />
       </mesh>
     </group>
   )

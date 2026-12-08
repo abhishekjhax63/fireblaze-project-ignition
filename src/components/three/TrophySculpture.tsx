@@ -38,22 +38,22 @@ function Stage({ ring }: { ring: number }) {
           color="#1a1a20"
           metalness={0.7}
           roughness={0.28}
-          emissive="#ff8128"
+          emissive="#ff791f"
           emissiveIntensity={0.12}
         />
       </mesh>
       {/* glowing top rim */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.07, 0]}>
         <torusGeometry args={[1.68, 0.018, 12, 96]} />
-        <meshBasicMaterial color="#ffb16b" transparent opacity={0.85} />
+        <meshBasicMaterial color="#ffc28a" transparent opacity={0.85} />
       </mesh>
       <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.09, 0]}>
         <torusGeometry args={[1.4, 0.012, 10, 96, Math.PI * ring]} />
-        <meshBasicMaterial color="#ff8128" transparent opacity={0.95} />
+        <meshBasicMaterial color="#ff791f" transparent opacity={0.95} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
         <ringGeometry args={[0, 1.66, 64]} />
-        <meshBasicMaterial color="#ff8128" transparent opacity={0.06} depthWrite={false} />
+        <meshBasicMaterial color="#ff791f" transparent opacity={0.06} depthWrite={false} />
       </mesh>
     </group>
   )
@@ -90,7 +90,7 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
           distortion={0.18}
           distortionScale={0.3}
           temporalDistortion={0.05}
-          attenuationColor="#ffb16b"
+          attenuationColor="#ffc28a"
           attenuationDistance={1.4}
           color="#F8F9FC"
           side={DoubleSide}
@@ -102,7 +102,7 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
           ior={1.44}
           roughness={0.08}
           color="#F8F9FC"
-          attenuationColor="#ffb16b"
+          attenuationColor="#ffc28a"
           attenuationDistance={1.4}
           side={DoubleSide}
         />
@@ -123,15 +123,15 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
         <sphereGeometry
           args={[0.78, 32, 24, 0, Math.PI * 2, Math.PI * 0.4, Math.PI * 0.6]}
         />
-        <meshStandardMaterial color="#fdf6ee" roughness={0.35} metalness={0.05} side={DoubleSide} />
+        <meshStandardMaterial color="#f8f9fc" roughness={0.35} metalness={0.05} side={DoubleSide} />
       </mesh>
       {/* molten internal light */}
       <mesh position={[0, 0.3, 0]}>
         <sphereGeometry args={[0.46, 24, 20]} />
         <meshStandardMaterial
           ref={glow}
-          color="#ff8128"
-          emissive="#ff8128"
+          color="#ff791f"
+          emissive="#ff791f"
           emissiveIntensity={1.7}
           transparent
           opacity={0.5}
@@ -155,12 +155,12 @@ function Cup({ quality }: { quality: 'high' | 'low' }) {
       {/* stem */}
       <mesh position={[0, -0.5, 0]}>
         <cylinderGeometry args={[0.09, 0.12, 0.7, 24]} />
-        <meshStandardMaterial color="#e9e2da" metalness={0.5} roughness={0.2} />
+        <meshStandardMaterial color="#d9dbe2" metalness={0.5} roughness={0.2} />
       </mesh>
       {/* orange seam in the stem */}
       <mesh position={[0, -0.5, 0]}>
         <cylinderGeometry args={[0.045, 0.045, 0.72, 16]} />
-        <meshBasicMaterial color="#ff8128" transparent opacity={0.8} />
+        <meshBasicMaterial color="#ff791f" transparent opacity={0.8} />
       </mesh>
       {/* base */}
       <mesh position={[0, -0.92, 0]}>
@@ -185,8 +185,8 @@ function Sculpture({ ring }: { ring: number }) {
     <group position={[0, -0.1, 0]}>
       <ambientLight intensity={0.35} />
       <spotLight position={[4, 6, 4]} angle={0.5} penumbra={1} intensity={2.4} color="#F8F9FC" />
-      <spotLight position={[-4, 2, -3]} angle={0.6} penumbra={1} intensity={1.4} color="#ff9d4d" />
-      <pointLight position={[0, 0.4, 1.5]} intensity={2} color="#ff8128" distance={6} />
+      <spotLight position={[-4, 2, -3]} angle={0.6} penumbra={1} intensity={1.4} color="#ff791f" />
+      <pointLight position={[0, 0.4, 1.5]} intensity={2} color="#ff791f" distance={6} />
 
       <Float speed={1.1} rotationIntensity={0.12} floatIntensity={0.35}>
         <group ref={pivot}>
@@ -198,9 +198,9 @@ function Sculpture({ ring }: { ring: number }) {
 
       <Environment resolution={128}>
         <Lightformer intensity={2.2} position={[0, 3, 2]} scale={[6, 3, 1]} color="#F8F9FC" />
-        <Lightformer intensity={1.1} position={[-4, 0, 2]} scale={[4, 4, 1]} color="#ffb16b" />
-        <Lightformer intensity={0.9} position={[4, 0, 2]} scale={[4, 4, 1]} color="#ff8128" />
-        <Lightformer intensity={0.7} position={[0, -3, 1]} scale={[6, 3, 1]} color="#ff8128" />
+        <Lightformer intensity={1.1} position={[-4, 0, 2]} scale={[4, 4, 1]} color="#ffc28a" />
+        <Lightformer intensity={0.9} position={[4, 0, 2]} scale={[4, 4, 1]} color="#ff791f" />
+        <Lightformer intensity={0.7} position={[0, -3, 1]} scale={[6, 3, 1]} color="#ff791f" />
       </Environment>
 
       <ContactShadows

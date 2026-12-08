@@ -9,10 +9,10 @@ import { LOGO_BLOCKS } from '@/lib/brand'
 export type AIState = 'idle' | 'listening' | 'processing' | 'responding'
 
 const STATE = {
-  idle: { glow: 1.1, speed: 1, color: '#ff8128', scale: 1 },
-  listening: { glow: 2.4, speed: 2.4, color: '#ffb16b', scale: 1.08 },
-  processing: { glow: 2.0, speed: 4.2, color: '#ffd08a', scale: 0.98 },
-  responding: { glow: 2.8, speed: 1.8, color: '#ff8128', scale: 1.12 },
+  idle: { glow: 1.1, speed: 1, color: '#ff791f', scale: 1 },
+  listening: { glow: 2.4, speed: 2.4, color: '#ffc28a', scale: 1.08 },
+  processing: { glow: 2.0, speed: 4.2, color: '#ffc28a', scale: 0.98 },
+  responding: { glow: 2.8, speed: 1.8, color: '#ff791f', scale: 1.12 },
 } as const
 
 function Core({ state }: { state: AIState }) {
@@ -145,7 +145,7 @@ function Sparks() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.03} color="#ffb16b" transparent opacity={0.7} depthWrite={false} />
+      <pointsMaterial size={0.03} color="#ffc28a" transparent opacity={0.7} depthWrite={false} />
     </points>
   )
 }

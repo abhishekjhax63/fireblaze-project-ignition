@@ -96,7 +96,7 @@ function BlazeBadge({
 
 function light2(tone: string) {
   // naive lighten fallback for materials not in the map
-  return tone === '#101010' ? '#4a4a50' : '#ffe4c8'
+  return tone === '#101010' ? '#4a4a50' : '#FFC28A'
 }
 
 function levelFor(xp: number) {

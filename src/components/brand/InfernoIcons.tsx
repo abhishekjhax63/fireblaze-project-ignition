@@ -44,7 +44,7 @@ export function SculptFlame({ size = 40, className, muted }: IconProps) {
           <stop offset="100%" stopColor={CRYSTAL_B} />
         </radialGradient>
         <radialGradient id={`${id}-core`} cx="50%" cy="80%" r="60%">
-          <stop offset="0%" stopColor="#FFF3E4" />
+          <stop offset="0%" stopColor="#FFFFFF" />
           <stop offset="60%" stopColor={CRYSTAL_A} />
           <stop offset="100%" stopColor={CRYSTAL_M} stopOpacity="0" />
         </radialGradient>
@@ -59,7 +59,7 @@ export function SculptFlame({ size = 40, className, muted }: IconProps) {
       <path
         d="M32 4c6 10 16 15 16 28a16 16 0 0 1-32 0C16 20 26 14 32 4Z"
         fill="none"
-        stroke="#FFE0BE"
+        stroke="#FFFFFF"
         strokeOpacity=".55"
         strokeWidth="1.4"
       />
@@ -188,7 +188,7 @@ export function NeuralCore({ size = 40, className, muted }: IconProps) {
     >
       <defs>
         <radialGradient id={`${id}-core`} cx="50%" cy="50%" r="60%">
-          <stop offset="0%" stopColor="#FFF0DC" />
+          <stop offset="0%" stopColor="#FFFFFF" />
           <stop offset="42%" stopColor={CRYSTAL_M} />
           <stop offset="100%" stopColor={CRYSTAL_B} />
         </radialGradient>
@@ -205,7 +205,7 @@ export function NeuralCore({ size = 40, className, muted }: IconProps) {
         <circle cx="32" cy="48" r="3" fill={CRYSTAL_A} />
         {/* illuminated core */}
         <circle cx="32" cy="34" r="8.5" fill={`url(#${id}-core)`} />
-        <circle cx="32" cy="34" r="8.5" fill="none" stroke="#FFE0BE" strokeOpacity=".5" />
+        <circle cx="32" cy="34" r="8.5" fill="none" stroke="#FFFFFF" strokeOpacity=".5" />
       </g>
     </svg>
   )
@@ -243,7 +243,7 @@ export function SculptTrophy({ size = 40, className, muted }: IconProps) {
         {/* handles */}
         <path d="M18 16h-5a6 6 0 0 0 6 6M46 16h5a6 6 0 0 1-6 6" fill="none" stroke={CRYSTAL_M} strokeWidth="2.6" strokeLinecap="round" />
         {/* rim light */}
-        <path d="M18 12h28" stroke="#FFE0BE" strokeOpacity=".7" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M18 12h28" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="1.6" strokeLinecap="round" />
       </g>
     </svg>
   )
@@ -271,9 +271,9 @@ export function NodeGraph({ size = 40, className, muted }: IconProps) {
         <g stroke={CRYSTAL_A} strokeOpacity=".55" strokeWidth="1.5">
           <path d="M18 20 44 16M18 20l6 22M44 16l-6 26M24 42h14" />
         </g>
-        <circle cx="18" cy="20" r="6" fill={`url(#${id}-n)`} stroke="#FFE0BE" strokeOpacity=".5" />
+        <circle cx="18" cy="20" r="6" fill={`url(#${id}-n)`} stroke="#FFFFFF" strokeOpacity=".5" />
         <circle cx="44" cy="16" r="4.6" fill={PLATINUM_A} />
-        <circle cx="24" cy="42" r="5" fill={`url(#${id}-n)`} stroke="#FFE0BE" strokeOpacity=".4" />
+        <circle cx="24" cy="42" r="5" fill={`url(#${id}-n)`} stroke="#FFFFFF" strokeOpacity=".4" />
         <circle cx="38" cy="42" r="5.6" fill={PLATINUM_B} />
       </g>
     </svg>
@@ -305,9 +305,9 @@ export function SculptMedal({ size = 40, className, muted }: IconProps) {
         <path d="M40 8l-8 16 8 6 6-14Z" fill={TITANIUM_B} />
         {/* medal */}
         <circle cx="32" cy="40" r="14" fill={`url(#${id}-ring)`} />
-        <circle cx="32" cy="40" r="14" fill="none" stroke="#FFE0BE" strokeOpacity=".55" />
+        <circle cx="32" cy="40" r="14" fill="none" stroke="#FFFFFF" strokeOpacity=".55" />
         <circle cx="32" cy="40" r="9" fill="#1A0D02" opacity=".35" />
-        <path d="M32 32l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8Z" fill="#FFF3E4" />
+        <path d="M32 32l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8Z" fill="#FFFFFF" />
       </g>
     </svg>
   )
@@ -437,7 +437,7 @@ export function FeatureObject({ className }: { className?: string }) {
         <rect x="224" y="104" width="12" height="30" rx="3" fill={`url(#${id}-core)`} opacity=".8" />
         {/* rising line */}
         <path d="M172 74 L196 62 L214 70 L236 52" fill="none" stroke="#FFC28A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="236" cy="52" r="3.6" fill="#FFF3E4" />
+        <circle cx="236" cy="52" r="3.6" fill="#FFFFFF" />
       </g>
 
       {/* floating satellite nodes */}

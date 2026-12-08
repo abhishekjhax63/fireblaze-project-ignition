@@ -40,7 +40,7 @@ export function LogoPhysical() {
               roughness={0.18}
               clearcoat={1}
               clearcoatRoughness={0.12}
-              emissive="#ff8128"
+              emissive="#ff791f"
               emissiveIntensity={0.16}
             />
           </RoundedBox>
@@ -72,7 +72,7 @@ export function BlockMesh({
   scatter = [1, 0, 2],
   spin = 2.4,
   color = '#F8F9FC',
-  emissive = '#ff8128',
+  emissive = '#ff791f',
   emissiveIntensity = 0.2,
   radius = 0.016,
 }: BlockProps) {
@@ -115,11 +115,11 @@ export function BlockMesh({
 export function StudioLights({ intensity = 1 }: { intensity?: number }) {
   return (
     <>
-      <ambientLight intensity={0.5 * intensity} color="#ffd9b8" />
-      <directionalLight position={[4, 6, 5]} intensity={2.1 * intensity} color="#fff1e2" />
-      <pointLight position={[-4, -2, 3]} intensity={22 * intensity} color="#ff8128" distance={14} />
-      <pointLight position={[3, 3, -4]} intensity={14 * intensity} color="#e85d16" distance={14} />
-      <pointLight position={[0, -4, 2]} intensity={9 * intensity} color="#ffb16b" distance={12} />
+      <ambientLight intensity={0.5 * intensity} color="#ffc28a" />
+      <directionalLight position={[4, 6, 5]} intensity={2.1 * intensity} color="#f8f9fc" />
+      <pointLight position={[-4, -2, 3]} intensity={22 * intensity} color="#ff791f" distance={14} />
+      <pointLight position={[3, 3, -4]} intensity={14 * intensity} color="#ff4500" distance={14} />
+      <pointLight position={[0, -4, 2]} intensity={9 * intensity} color="#ffc28a" distance={12} />
     </>
   )
 }
@@ -127,7 +127,7 @@ export function StudioLights({ intensity = 1 }: { intensity?: number }) {
 /** A soft emissive halo sprite behind an object. */
 export function Halo({
   scale = 4,
-  color = '#ff8128',
+  color = '#ff791f',
   opacity = 0.28,
 }: {
   scale?: number

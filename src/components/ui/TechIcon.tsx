@@ -173,7 +173,7 @@ export function TechIcon({
         strokeWidth={1.6}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="relative text-[#ffb16b]"
+        className="relative text-[#ffc28a]"
         aria-hidden
       >
         {GLYPHS[name]}

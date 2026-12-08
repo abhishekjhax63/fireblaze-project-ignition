@@ -26,20 +26,20 @@ function NeuralCore() {
     <group>
       <mesh ref={ref}>
         <icosahedronGeometry args={[0.95, 1]} />
-        <meshBasicMaterial color="#ff8128" wireframe transparent opacity={0.55} />
+        <meshBasicMaterial color="#ff791f" wireframe transparent opacity={0.55} />
       </mesh>
       <mesh scale={0.45}>
         <icosahedronGeometry args={[0.9, 2]} />
         <meshStandardMaterial
-          color="#ff8128"
-          emissive="#ff8128"
+          color="#ff791f"
+          emissive="#ff791f"
           emissiveIntensity={1.6}
           roughness={0.25}
         />
       </mesh>
       <mesh scale={1.25}>
         <sphereGeometry args={[1, 32, 32]} />
-        <meshBasicMaterial color="#ff8128" transparent opacity={0.05} depthWrite={false} />
+        <meshBasicMaterial color="#ff791f" transparent opacity={0.05} depthWrite={false} />
       </mesh>
     </group>
   )
@@ -64,17 +64,17 @@ function Nodes({ selected, onSelect }: Props) {
             >
               <sphereGeometry args={[active ? 0.3 : 0.2, 20, 20]} />
               <meshStandardMaterial
-                color={active ? '#ffb16b' : dim ? '#7a746e' : '#ff8128'}
-                emissive={active ? '#ff8128' : '#e85d16'}
+                color={active ? '#ffc28a' : dim ? '#71717a' : '#ff791f'}
+                emissive={active ? '#ff791f' : '#ff4500'}
                 emissiveIntensity={active ? 2.2 : dim ? 0.15 : 0.9}
                 roughness={0.3}
                 metalness={0.4}
               />
             </mesh>
-            {active && <pointLight color="#ff8128" intensity={4} distance={3} />}
+            {active && <pointLight color="#ff791f" intensity={4} distance={3} />}
             <mesh scale={active ? 2.4 : 1.9}>
               <sphereGeometry args={[0.23, 16, 16]} />
-              <meshBasicMaterial color="#ff8128" transparent opacity={dim ? 0.03 : 0.12} depthWrite={false} />
+              <meshBasicMaterial color="#ff791f" transparent opacity={dim ? 0.03 : 0.12} depthWrite={false} />
             </mesh>
           </group>
         )
@@ -104,7 +104,7 @@ function Links({ selected }: { selected: string | null }) {
           <Line
             key={l.key}
             points={[l.a, l.b]}
-            color={on ? '#ffb16b' : '#6b6259'}
+            color={on ? '#ffc28a' : '#52525b'}
             lineWidth={on ? 2 : 1}
             transparent
             opacity={on ? 0.95 : 0.18}
