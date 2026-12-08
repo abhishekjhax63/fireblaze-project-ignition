@@ -6,8 +6,8 @@ export type TourStop = { path: string; title: string; blurb: string }
 export const TOUR_STOPS: TourStop[] = [
   {
     path: '/',
-    title: 'The Fireblaze Dashboard',
-    blurb: 'A student home that reacts to real progress through the signature Ignition Core.',
+    title: 'The Ignition Hub',
+    blurb: 'The student home: continue learning, streak, XP and campus events on one surface.',
   },
   {
     path: '/learn',
@@ -31,8 +31,8 @@ export const TOUR_STOPS: TourStop[] = [
   },
   {
     path: '/achievements',
-    title: 'Blaze Rewards',
-    blurb: 'Achievement badges milled from the five-block mark, cast in distinct materials.',
+    title: 'Blaze Reward System',
+    blurb: 'The collectible cabinet: badges milled from the five-block mark in distinct materials.',
   },
   {
     path: '/profile',
