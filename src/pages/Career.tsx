@@ -68,7 +68,7 @@ export default function Career() {
                   <ul className="mt-3 flex flex-col gap-1.5 border-t border-[var(--hairline)] pt-3">
                     {s.actions.map((a) => (
                       <li key={a} className="flex items-center gap-1.5 text-[11.5px] text-2">
-                        <CheckCircle2 size={12} className="shrink-0 text-[#ff9d4d]" />
+                        <CheckCircle2 size={12} className="shrink-0 text-accent" />
                         {a}
                       </li>
                     ))}
@@ -90,7 +90,7 @@ export default function Career() {
         {/* resources */}
         <GlassCard className="p-5">
           <div className="flex items-center gap-2">
-            <Route size={16} className="text-[#ff9d4d]" />
+            <Route size={16} className="text-accent" />
             <h2 className="font-display text-[15px] font-bold text-1">Interview & portfolio resources</h2>
           </div>
           <div className="mt-4 flex flex-col gap-2.5">
@@ -99,7 +99,7 @@ export default function Career() {
                 key={r.id}
                 className="flex items-center gap-3.5 rounded-2xl border border-[var(--hairline)] p-3.5 transition-colors hover:border-[var(--hairline-strong)]"
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] text-[#ff9d4d]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] text-accent">
                   <FileText size={17} />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -124,7 +124,7 @@ export default function Career() {
         {/* where it leads */}
         <GlassCard className="p-5">
           <div className="flex items-center gap-2">
-            <Briefcase size={16} className="text-[#ff9d4d]" />
+            <Briefcase size={16} className="text-accent" />
             <h2 className="font-display text-[15px] font-bold text-1">Roles these paths target</h2>
           </div>
           <p className="mt-2 text-[12.5px] leading-relaxed text-2">
@@ -148,7 +148,7 @@ export default function Career() {
       </div>
 
       <GlassCard className="flex flex-wrap items-start gap-3 p-5">
-        <Info size={18} className="mt-0.5 shrink-0 text-[#ff9d4d]" />
+        <Info size={18} className="mt-0.5 shrink-0 text-accent" />
         <div>
           <div className="text-[13.5px] font-semibold text-1">An honest career hub</div>
           <p className="mt-1 max-w-3xl text-[12.5px] leading-relaxed text-2">

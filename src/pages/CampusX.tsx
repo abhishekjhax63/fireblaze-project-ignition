@@ -100,7 +100,7 @@ export default function CampusX() {
         {/* tasks */}
         <GlassCard className="p-5">
           <div className="flex items-center gap-2">
-            <Target size={16} className="text-[#ff9d4d]" />
+            <Target size={16} className="text-accent" />
             <h2 className="font-display text-[15px] font-bold text-1">Ambassador tasks</h2>
           </div>
           <div className="mt-4 flex flex-col gap-3">
@@ -114,7 +114,7 @@ export default function CampusX() {
                   <span
                     className={cn(
                       'grid h-9 w-9 shrink-0 place-items-center rounded-xl',
-                      done ? 'bg-[#7ddc9a] text-[#08301c]' : 'bg-[var(--hairline)] text-[#ff9d4d]',
+                      done ? 'bg-[#7ddc9a] text-[#08301c]' : 'bg-[var(--hairline)] text-accent',
                     )}
                   >
                     {done ? <CheckCircle2 size={16} /> : <CalendarPlus size={16} />}
@@ -143,7 +143,7 @@ export default function CampusX() {
         {/* referrals */}
         <GlassCard className="p-5">
           <div className="flex items-center gap-2">
-            <Gift size={16} className="text-[#ff9d4d]" />
+            <Gift size={16} className="text-accent" />
             <h2 className="font-display text-[15px] font-bold text-1">Referral tracking</h2>
           </div>
           <div className="mt-4 flex flex-col divide-y divide-[var(--hairline)]">
@@ -191,7 +191,7 @@ export default function CampusX() {
                 transition={{ delay: i * 0.04, duration: 0.35 }}
                 className="flex items-start gap-3 rounded-2xl border border-[var(--hairline)] p-3.5"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] text-[#ff9d4d]">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] text-accent">
                   <Building2 size={16} />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -218,7 +218,7 @@ export default function CampusX() {
       <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
         <GlassCard className="p-5">
           <div className="flex items-center gap-2">
-            <CalendarPlus size={16} className="text-[#ff9d4d]" />
+            <CalendarPlus size={16} className="text-accent" />
             <h2 className="font-display text-[15px] font-bold text-1">Propose a campus event</h2>
           </div>
           <p className="mt-1.5 text-[12.5px] text-2">
@@ -354,7 +354,7 @@ export default function CampusX() {
       </div>
 
       <GlassCard className="flex flex-wrap items-center gap-3 p-5">
-        <Sparkles size={18} className="shrink-0 text-[#ff9d4d]" />
+        <Sparkles size={18} className="shrink-0 text-accent" />
         <p className="max-w-2xl text-[12.5px] leading-relaxed text-2">
           CampusX is a real Fireblaze ambassador programme. Task points, referral counts and campus
           tiers shown here are <span className="font-semibold text-1">sample data</span> used to

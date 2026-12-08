@@ -117,7 +117,7 @@ export default function Lesson() {
             onClick={() => toggleSaved(lesson.id)}
             className={cn(
               'glass edge-light inline-flex h-10 items-center gap-1.5 rounded-2xl px-3.5 text-[12.5px] font-semibold transition-colors',
-              saved.includes(lesson.id) ? 'text-[#ff9d4d]' : 'text-2 hover:text-1',
+              saved.includes(lesson.id) ? 'text-accent' : 'text-2 hover:text-1',
             )}
           >
             <Bookmark size={14} className={saved.includes(lesson.id) ? 'fill-current' : ''} />
@@ -248,7 +248,7 @@ export default function Lesson() {
             {tab === 'notes' && (
               <div>
                 <div className="flex items-center gap-2">
-                  <StickyNote size={16} className="text-[#ff9d4d]" />
+                  <StickyNote size={16} className="text-accent" />
                   <h2 className="font-display text-[15px] font-bold text-1">Your notes</h2>
                 </div>
                 <p className="mt-1.5 text-[12px] text-3">
@@ -267,7 +267,7 @@ export default function Lesson() {
             {tab === 'bookmarks' && (
               <div>
                 <div className="flex items-center gap-2">
-                  <Bookmark size={16} className="text-[#ff9d4d]" />
+                  <Bookmark size={16} className="text-accent" />
                   <h2 className="font-display text-[15px] font-bold text-1">Bookmarked moments</h2>
                 </div>
                 {saved.includes(lesson.id) ? (
@@ -286,7 +286,7 @@ export default function Lesson() {
             {tab === 'resources' && (
               <div>
                 <div className="flex items-center gap-2">
-                  <FileText size={16} className="text-[#ff9d4d]" />
+                  <FileText size={16} className="text-accent" />
                   <h2 className="font-display text-[15px] font-bold text-1">Lesson resources</h2>
                 </div>
                 <ul className="mt-4 flex flex-col gap-2">
@@ -308,7 +308,7 @@ export default function Lesson() {
             {tab === 'practice' && (
               <div>
                 <div className="flex items-center gap-2">
-                  <Target size={16} className="text-[#ff9d4d]" />
+                  <Target size={16} className="text-accent" />
                   <h2 className="font-display text-[15px] font-bold text-1">Practice exercise</h2>
                 </div>
                 <div className="mt-4 rounded-2xl border border-[var(--hairline)] p-4">
@@ -341,7 +341,7 @@ export default function Lesson() {
         <GlassCard className="h-fit p-5 lg:sticky lg:top-20">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ListVideo size={16} className="text-[#ff9d4d]" />
+              <ListVideo size={16} className="text-accent" />
               <h2 className="font-display text-[15px] font-bold text-1">Course contents</h2>
             </div>
             <span className="font-mono text-[10.5px] text-3">
@@ -368,7 +368,7 @@ export default function Lesson() {
                         )}
                       >
                         {cd ? (
-                          <CheckCircle2 size={15} className="shrink-0 text-[#ff9d4d]" />
+                          <CheckCircle2 size={15} className="shrink-0 text-accent" />
                         ) : (
                           <Circle size={15} className="shrink-0 text-3" />
                         )}
@@ -424,7 +424,7 @@ export default function Lesson() {
       </div>
 
       <GlassCard className="flex flex-wrap items-center gap-3 p-4">
-        <Sparkles size={16} className="text-[#ff9d4d]" />
+        <Sparkles size={16} className="text-accent" />
         <p className="text-[12px] text-2">
           The player is a functional prototype surface with a simulated timeline. No third-party
           video is embedded and no lesson media is claimed.

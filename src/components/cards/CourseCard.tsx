@@ -15,7 +15,7 @@ export function CourseArt({ category, className }: { category: string; className
         'relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--hairline)]',
         className,
       )}
-      style={{ background: 'radial-gradient(120% 120% at 20% 0%, rgba(255,129,40,.22), rgba(16,16,16,.05))' }}
+      style={{ background: 'radial-gradient(120% 120% at 20% 0%, rgba(255,129,40,.22), rgba(120,62,22,.06))' }}
       aria-hidden
     >
       <svg viewBox="0 0 320 200" className="absolute inset-0 h-full w-full">
@@ -104,7 +104,7 @@ export function CourseArt({ category, className }: { category: string; className
           </g>
         )}
       </svg>
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(0,0,0,.28))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(122,62,22,.10))]" />
     </div>
   )
 }
@@ -144,7 +144,7 @@ export function CourseCard({
           <span className="inline-flex items-center gap-1">
             <Clock size={12} /> {course.duration}
           </span>
-          <span className="font-mono text-[11px] text-[#ffb16b]">{course.fee}</span>
+          <span className="font-mono text-[11px] text-[var(--accent-ink)]">{course.fee}</span>
         </div>
 
         {typeof progress === 'number' && (
@@ -159,7 +159,7 @@ export function CourseCard({
 
         <div className="mt-3 flex items-center justify-between border-t border-[var(--hairline)] pt-3">
           <span className="text-[11.5px] text-3">{course.mode}</span>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#ff9d4d]">
+          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-accent">
             View course
             <ArrowUpRight
               size={13}

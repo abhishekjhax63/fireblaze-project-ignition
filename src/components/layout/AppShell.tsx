@@ -5,9 +5,13 @@ import { SideNav } from './SideNav'
 import { TopBar } from './TopBar'
 import { BottomNav } from './BottomNav'
 import { Footer } from './Footer'
+import { ContextRail } from './ContextRail'
 import { TourOverlay } from './TourOverlay'
 import { BlazeAssistant } from '@/components/assistant/BlazeAssistant'
 
+/* Application shell (§4, §17).
+   Mobile : compact header · scrollable workspace · floating dock.
+   Desktop: compact sidebar · central workspace · contextual right rail. */
 export function AppShell() {
   const { pathname } = useLocation()
   return (
@@ -16,22 +20,28 @@ export function AppShell() {
       <SideNav />
 
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <div className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
-          <TopBar />
-          <AnimatePresence mode="wait">
-            <motion.main
-              key={pathname}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              id="main"
-              className="pb-6"
-            >
-              <Outlet />
-            </motion.main>
-          </AnimatePresence>
-          <Footer />
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 items-start gap-6">
+          <div className="min-w-0 flex-1">
+            <TopBar />
+            <div className="px-4 sm:px-6">
+              <AnimatePresence mode="wait">
+                <motion.main
+                  key={pathname}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  id="main"
+                  className="pt-4"
+                >
+                  <Outlet />
+                </motion.main>
+              </AnimatePresence>
+              <Footer />
+            </div>
+          </div>
+
+          <ContextRail />
         </div>
       </div>
 

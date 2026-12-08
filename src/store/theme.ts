@@ -1,35 +1,25 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type ThemeName = 'obsidian' | 'crystal'
-
-type ThemeState = {
-  theme: ThemeName
+/* FIREBLAZE OS uses ONE permanent theme (spec §1, §2).
+   No day/night mode, no theme switcher — only a motion preference. */
+type PrefsState = {
   reducedMotion: boolean
-  setTheme: (t: ThemeName) => void
-  toggleTheme: () => void
   setReducedMotion: (v: boolean) => void
 }
 
-export const useTheme = create<ThemeState>()(
+export const useTheme = create<PrefsState>()(
   persist(
-    (set, get) => ({
-      theme: 'obsidian',
+    (set) => ({
       reducedMotion: false,
-      setTheme: (theme) => set({ theme }),
-      toggleTheme: () =>
-        set({ theme: get().theme === 'obsidian' ? 'crystal' : 'obsidian' }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
     }),
-    { name: 'fireblaze.theme' },
+    { name: 'fireblaze.prefs' },
   ),
 )
 
-/** Apply the current theme to <html> so CSS variables cascade. */
-export function applyTheme(theme: ThemeName) {
+/** Reflect the motion preference on <html> so CSS can react. */
+export function applyMotionPreference(reducedMotion: boolean) {
   if (typeof document === 'undefined') return
-  document.documentElement.setAttribute('data-theme', theme)
-  const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta)
-    meta.setAttribute('content', theme === 'obsidian' ? '#101010' : '#FFF5EC')
+  document.documentElement.setAttribute('data-reduce-motion', reducedMotion ? 'true' : 'false')
 }

@@ -46,6 +46,13 @@ export function BlazeAssistant() {
     setState(open ? 'listening' : 'idle')
   }, [open])
 
+  /* opened from the dashboard quick-access tile */
+  useEffect(() => {
+    const openIt = () => setOpen(true)
+    window.addEventListener('blaze:open', openIt)
+    return () => window.removeEventListener('blaze:open', openIt)
+  }, [])
+
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' })
   }, [messages, state])
@@ -73,7 +80,7 @@ export function BlazeAssistant() {
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close BLAZE assistant' : 'Open BLAZE assistant'}
         className={cn(
-          'glass-strong edge-light fixed bottom-24 right-4 z-[70] grid h-14 w-14 place-items-center rounded-2xl text-[#ff9d4d] transition-transform hover:scale-105 lg:bottom-6',
+          'glass-strong edge-light fixed bottom-24 right-4 z-[70] grid h-14 w-14 place-items-center rounded-2xl text-accent transition-transform hover:scale-105 lg:bottom-6',
           'shadow-[0_18px_40px_-16px_rgba(255,129,40,.75)]',
         )}
       >
@@ -106,7 +113,7 @@ export function BlazeAssistant() {
                 <div className="flex items-center justify-between">
                   <span className="font-display text-[14px] font-bold tracking-[0.14em] text-1">BLAZE</span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#ffb16b]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ff9d4d]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                     {state}
                   </span>
                 </div>
@@ -134,7 +141,7 @@ export function BlazeAssistant() {
                     {[0, 1, 2].map((i) => (
                       <span
                         key={i}
-                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#ff9d4d]"
+                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--accent)]"
                         style={{ animationDelay: `${i * 0.12}s` }}
                       />
                     ))}

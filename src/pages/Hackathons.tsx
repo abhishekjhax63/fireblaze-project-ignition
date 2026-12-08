@@ -129,7 +129,7 @@ export default function Hackathons() {
           const Icon = f.icon
           return (
             <GlassCard key={f.title} className="p-5">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[var(--hairline)] text-[#ff9d4d]">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[var(--hairline)] text-accent">
                 <Icon size={19} />
               </span>
               <h3 className="mt-3.5 font-display text-[15px] font-bold text-1">{f.title}</h3>
@@ -193,7 +193,7 @@ export default function Hackathons() {
                   </div>
                 </div>
 
-                <span className="inline-flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-[#ff9d4d]">
+                <span className="inline-flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-accent">
                   {h.status === 'past' ? 'Review' : 'Open'}
                   <ChevronRight
                     size={15}
@@ -208,7 +208,7 @@ export default function Hackathons() {
 
       <GlassCard className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex items-start gap-3">
-          <Sparkles size={18} className="mt-0.5 shrink-0 text-[#ff9d4d]" />
+          <Sparkles size={18} className="mt-0.5 shrink-0 text-accent" />
           <p className="max-w-2xl text-[12.5px] leading-relaxed text-2">
             The Tech League is a real Fireblaze format. Season dates, team counts and standings shown
             in this prototype are clearly-labelled samples so nothing is presented as an official

@@ -30,7 +30,7 @@ export default function Ecosystem() {
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-xl">
             <div className="flex items-center gap-2">
-              <Layers size={16} className="text-[#ff9d4d]" />
+              <Layers size={16} className="text-accent" />
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-3">
                 Since 2017 · Nagpur, India
               </span>
@@ -129,7 +129,7 @@ export default function Ecosystem() {
       </GlassCard>
 
       <div className="flex items-center gap-2 text-[11.5px] text-3">
-        <Sparkles size={13} className="text-[#ff9d4d]" />
+        <Sparkles size={13} className="text-accent" />
         Figures shown are from Fireblaze&apos;s public pages, included for context.
       </div>
     </div>

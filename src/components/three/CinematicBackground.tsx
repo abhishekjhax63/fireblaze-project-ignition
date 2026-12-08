@@ -108,7 +108,7 @@ export function CinematicBackground() {
               filter: 'blur(26px)',
               transform: 'rotate(14deg)',
             }}
-            animate={{ opacity: [0.35, 0.7, 0.35], x: [0, 24, 0] }}
+            animate={{ opacity: [0.12, 0.22, 0.12], x: [0, 24, 0] }}
             transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, ease: 'easeInOut' }}
           />
         ))}
@@ -116,19 +116,19 @@ export function CinematicBackground() {
 
       {/* pointer spotlight */}
       <motion.div
-        className="absolute h-[42vh] w-[42vh] rounded-full opacity-[.5] blur-[70px]"
+        className="absolute h-[42vh] w-[42vh] rounded-full opacity-[.32] blur-[70px]"
         style={{
           left: spotX,
           top: spotY,
           translateX: '-50%',
           translateY: '-50%',
-          background: 'radial-gradient(circle, rgba(255,129,40,.22), transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255,129,40,.18), transparent 70%)',
         }}
       />
 
-      {/* fine grid + vignette */}
-      <div className="absolute inset-0 grid-bg opacity-60" />
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_40%,rgba(0,0,0,.35)_100%)]" />
+      {/* fine grid + warm vignette */}
+      <div className="absolute inset-0 grid-bg opacity-50" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_55%,rgba(122,62,22,.06)_100%)]" />
     </div>
   )
 }

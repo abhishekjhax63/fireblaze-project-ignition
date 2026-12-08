@@ -23,7 +23,7 @@ export type NavItem = {
 }
 
 export const NAV: NavItem[] = [
-  { to: '/dashboard', label: 'Home', icon: Home, dock: true, group: 'primary' },
+  { to: '/', label: 'Home', icon: Home, dock: true, group: 'primary' },
   { to: '/learn', label: 'Learn', icon: GraduationCap, dock: true, group: 'primary' },
   { to: '/challenges', label: 'Compete', icon: Swords, dock: true, group: 'primary' },
   { to: '/community', label: 'Community', icon: Users, dock: true, group: 'primary' },

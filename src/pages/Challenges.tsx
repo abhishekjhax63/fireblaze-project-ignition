@@ -21,7 +21,7 @@ import {
   SampleBadge,
   SectionHeading,
 } from '@/components/ui/primitives'
-import { CHALLENGES, type Challenge } from '@/data/fireblaze'
+import { CHALLENGES, LEADERBOARD, type Challenge } from '@/data/fireblaze'
 import { useApp } from '@/store/app'
 import { cn } from '@/lib/cn'
 
@@ -200,18 +200,13 @@ export default function Challenges() {
       <GlassCard className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Trophy size={16} className="text-[#ff9d4d]" />
+            <Trophy size={16} className="text-accent" />
             <h2 className="font-display text-[15px] font-bold text-1">College leaderboard</h2>
           </div>
           <SampleBadge label="Sample standings" />
         </div>
         <div className="mt-4 flex flex-col divide-y divide-[var(--hairline)]">
-          {[
-            { rank: 1, name: 'Ishita Rane', college: 'Fireblaze · Nagpur', xp: 8420 },
-            { rank: 2, name: 'Rohan Deshmukh', college: 'Sample · Pune', xp: 7910 },
-            { rank: 3, name: 'Sneha Kulkarni', college: 'Fireblaze · Nagpur', xp: 7330 },
-            { rank: 4, name: 'Arjun Nair', college: 'Sample · Kochi', xp: 6980 },
-          ].map((r) => (
+          {LEADERBOARD.map((r) => (
             <div key={r.rank} className="flex items-center gap-4 py-3">
               <span
                 className={cn(

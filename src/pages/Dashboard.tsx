@@ -1,35 +1,41 @@
-import { useMemo } from 'react'
-import { NavLink } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { useEffect, useMemo, type ReactNode } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
 import {
   ArrowRight,
-  Flame,
-  Sparkles,
-  Zap,
+  Award,
   CalendarDays,
-  Users,
-  Trophy,
-  BookOpen,
+  Clock,
+  Code2,
+  Flame,
+  GraduationCap,
+  MapPin,
   Play,
+  Signal,
+  Sparkles,
+  Swords,
+  TrendingUp,
+  Trophy,
+  Users,
+  Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { IgnitionCore } from '@/components/three/IgnitionCore'
 import { GlassButton } from '@/components/ui/GlassButton'
-import {
-  Avatar,
-  BlazePanel,
-  Chip,
-  GlassCard,
-  Progress,
-  Ring,
-  SampleBadge,
-  SectionHeading,
-} from '@/components/ui/primitives'
-import { CourseCard } from '@/components/cards/CourseCard'
+import { Chip, GlassCard } from '@/components/ui/primitives'
+import { CourseArt } from '@/components/cards/CourseCard'
+import { TechTag, techKeyFor, type TechKey } from '@/components/ui/TechIcon'
 import { useApp } from '@/store/app'
-import { COURSES, HACKATHONS, POSTS, CHALLENGES } from '@/data/fireblaze'
-import { LEVELS, LOGO_BLOCKS } from '@/lib/brand'
+import { useTheme } from '@/store/theme'
+import { CHALLENGES, COURSES, HACKATHONS, LEADERBOARD } from '@/data/fireblaze'
+import { LEVELS } from '@/lib/brand'
 import { cn } from '@/lib/cn'
+
+/* ============================================================
+   HOME DASHBOARD — §5
+   A student home, not a landing page: greeting, progress,
+   the active course, quick actions, today's challenge and
+   upcoming events. Every control performs a real action.
+   ============================================================ */
 
 function greeting() {
   const h = new Date().getHours()
@@ -38,322 +44,347 @@ function greeting() {
   return 'Good evening'
 }
 
-/** A compact bento metric — one idea per plate, no decorative clutter. */
-function Stat({
+/** Smoothly counts up to a number (§11). Respects reduced-motion. */
+function CountUp({ value, className }: { value: number; className?: string }) {
+  const reduced = useTheme((s) => s.reducedMotion)
+  const mv = useMotionValue(0)
+  const text = useTransform(mv, (v) => Math.round(v).toLocaleString())
+  useEffect(() => {
+    if (reduced) {
+      mv.set(value)
+      return
+    }
+    const controls = animate(mv, value, { duration: 0.9, ease: [0.22, 1, 0.36, 1] })
+    return () => controls.stop()
+  }, [value, mv, reduced])
+  return <motion.span className={className}>{text}</motion.span>
+}
+
+function levelFor(xp: number) {
+  let idx = 0
+  for (let i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i].min) idx = i
+  const next = LEVELS[idx + 1]
+  return { name: LEVELS[idx].name, next, toNext: next ? next.min - xp : 0 }
+}
+
+/* ---------------------------------------------------------- overview tile */
+function StatTile({
   icon: Icon,
   value,
   label,
   accent,
-  className,
+  children,
 }: {
   icon: LucideIcon
-  value: string
+  value?: string
   label: string
   accent?: boolean
-  className?: string
+  children?: ReactNode
 }) {
   return (
-    <GlassCard shape="panel" className={cn('p-4', className)}>
-      <Icon size={16} className={accent ? 'text-[#ff9d4d]' : 'text-3'} />
-      <div className="mt-2.5 font-display text-[1.35rem] font-bold leading-none tracking-[-0.02em] text-1">
-        {value}
-      </div>
-      <div className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-3">{label}</div>
+    <GlassCard shape="panel" className="flex items-center gap-3 p-3.5">
+      <span
+        className={cn(
+          'grid h-10 w-10 shrink-0 place-items-center rounded-2xl',
+          accent ? 'bg-[var(--soft-glass)] text-accent' : 'bg-[var(--hairline)] text-2',
+        )}
+      >
+        <Icon size={17} />
+      </span>
+      <span className="min-w-0">
+        <span className="block font-display text-[17px] font-bold leading-none tracking-[-0.01em] text-1">
+          {children ?? value}
+        </span>
+        <span className="mt-1 block font-mono text-[9.5px] uppercase tracking-[0.14em] text-3">
+          {label}
+        </span>
+      </span>
     </GlassCard>
   )
 }
 
-export default function Dashboard() {
-  const { xp, streak, profile, completedLessons, solvedChallenges, following, unlocked } = useApp()
-
-  const pillars = useMemo(
-    () => [
-      { core: 'Knowledge', value: Math.min(100, completedLessons.length * 9 + 26), hint: 'Lessons completed' },
-      { core: 'Skills', value: Math.min(100, solvedChallenges.length * 18 + 28), hint: 'Challenges solved' },
-      { core: 'Consistency', value: Math.min(100, (streak / 14) * 100), hint: 'Learning streak' },
-      { core: 'Community', value: Math.min(100, following.length * 22 + 24), hint: 'People & groups' },
-      { core: 'Achievements', value: Math.min(100, unlocked.length * 20 + 22), hint: 'Milestones reached' },
-    ],
-    [completedLessons.length, solvedChallenges.length, streak, following.length, unlocked.length],
+/* ---------------------------------------------------------- quick access tile */
+function QuickTile({
+  icon: Icon,
+  label,
+  sub,
+  onClick,
+}: {
+  icon: LucideIcon
+  label: string
+  sub: string
+  onClick: () => void
+}) {
+  return (
+    <motion.button
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+      onClick={onClick}
+      className="glass edge-light flex items-center gap-3 rounded-2xl p-3 text-left transition-colors hover:border-[rgba(255,129,40,.35)]"
+    >
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--soft-glass)] text-accent">
+        <Icon size={18} />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-[13px] font-semibold text-1">{label}</span>
+        <span className="block truncate text-[11px] text-3">{sub}</span>
+      </span>
+    </motion.button>
   )
+}
 
-  const lit = pillars.filter((p) => p.value >= 40).map((p) => p.core)
-  const overall = Math.round(pillars.reduce((a, p) => a + p.value, 0) / pillars.length)
-  const assembled = pillars.every((p) => p.value >= 80)
+export default function Dashboard() {
+  const { xp, streak, profile, completedLessons, solvedChallenges } = useApp()
+  const navigate = useNavigate()
 
-  const level = [...LEVELS].reverse().find((l) => xp >= l.min) ?? LEVELS[0]
-  const activeCourse = COURSES[0]
+  /* active course + real lesson progress */
+  const course = COURSES[0]
+  const lessons = useMemo(() => course.modules.flatMap((m) => m.lessons), [course])
+  const doneCount = lessons.filter((l) => completedLessons.includes(l.id)).length
+  const pct = lessons.length ? Math.round((doneCount / lessons.length) * 100) : 0
+  const nextLesson = lessons.find((l) => !completedLessons.includes(l.id)) ?? lessons[0]
+  const nextModule = course.modules.find((m) => m.lessons.some((l) => l.id === nextLesson.id))
+  const courseTech = [
+    ...new Set(
+      course.tech.map(techKeyFor).filter((k): k is TechKey => k !== null),
+    ),
+  ].slice(0, 3)
+
   const challenge = CHALLENGES.find((c) => !solvedChallenges.includes(c.id)) ?? CHALLENGES[0]
+  const level = levelFor(xp)
+  const rank = LEADERBOARD.filter((r) => r.xp > xp).length + 1
+  const upcoming = HACKATHONS.filter((h) => h.status === 'upcoming')
+
+  const QUICK: { icon: LucideIcon; label: string; sub: string; onClick: () => void }[] = [
+    { icon: GraduationCap, label: 'Courses', sub: `${COURSES.length} programmes`, onClick: () => navigate('/learn') },
+    { icon: Code2, label: 'Coding practice', sub: `${CHALLENGES.length} problems`, onClick: () => navigate('/challenges') },
+    { icon: Trophy, label: 'Hackathons', sub: 'Tech League arena', onClick: () => navigate('/hackathons') },
+    { icon: Users, label: 'Campus community', sub: 'Clubs & discussions', onClick: () => navigate('/community') },
+    { icon: Sparkles, label: 'AI assistant', sub: 'Ask BLAZE', onClick: () => window.dispatchEvent(new Event('blaze:open')) },
+    { icon: Award, label: 'Certificates', sub: 'Your credentials', onClick: () => navigate('/profile') },
+  ]
 
   return (
-    <div className="flex flex-col gap-6 pt-2">
-      {/* compact greeting */}
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
-          <div className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-3">
-            {greeting()} ·{' '}
-            {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
-          </div>
-          <h1 className="mt-1.5 font-display text-[clamp(1.4rem,5vw,2rem)] font-bold tracking-[-0.03em] text-1">
-            Welcome back, {profile.name.split(' ')[0]}.
-          </h1>
-          <p className="mt-1.5 text-[13px] text-2">
-            You&apos;re at <span className="font-semibold text-[#ff9d4d]">{level.name}</span> level. Two
-            challenges to your next badge.
-          </p>
+    <div className="flex flex-col gap-5 pt-2">
+      {/* ---------------------------------------------------- overview */}
+      <header>
+        <div className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-3">
+          {greeting()} ·{' '}
+          {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
         </div>
-        <div className="flex items-center gap-2">
-          <span className="glass edge-light inline-flex h-10 items-center gap-1.5 rounded-2xl px-3.5 text-[12.5px] font-semibold text-[#ff9d4d]">
-            <Zap size={14} /> {xp.toLocaleString()} XP
-          </span>
-          <span className="glass edge-light inline-flex h-10 items-center gap-1.5 rounded-2xl px-3.5 text-[12.5px] font-semibold text-1">
-            <Flame size={14} className="text-[#ff9d4d]" /> {streak}d
-          </span>
-        </div>
+        <h1 className="mt-1.5 font-display text-[clamp(1.35rem,4.6vw,1.9rem)] font-bold tracking-[-0.03em] text-1">
+          {profile.name.split(' ')[0]}&apos;s dashboard
+        </h1>
+        <p className="mt-1 text-[12.5px] text-2">
+          You&apos;re at <span className="font-semibold text-accent">{level.name}</span> level
+          {level.next ? ` · ${level.toNext.toLocaleString()} XP to ${level.next.name}` : ' · top level reached'}
+        </p>
       </header>
 
-      {/* asymmetric bento */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Ignition Core — the anchor tile */}
-        <BlazePanel className="flex flex-col p-5 lg:col-span-5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-3">
-                Signature feature
-              </div>
-              <h2 className="mt-1 font-display text-lg font-bold tracking-[-0.01em] text-1">
-                The Ignition Core
-              </h2>
-            </div>
-            <SampleBadge label={assembled ? 'Milestone reached' : 'Demo progress'} />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatTile icon={Flame} label="Learning streak" value={`${streak} days`} />
+        <StatTile icon={Zap} label="Total XP" accent>
+          <CountUp value={xp} />
+        </StatTile>
+        <StatTile icon={Trophy} label="Campus ranking" value={`#${rank}`} />
+        <StatTile icon={TrendingUp} label="Learning progress" value={`${pct}%`} />
+      </div>
+
+      {/* ---------------------------------------- continue + daily */}
+      <div className="grid gap-4 lg:grid-cols-12">
+        {/* Continue learning — the dominant card */}
+        <GlassCard shape="plate" className="flex flex-col p-4 sm:p-5 lg:col-span-7">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-display text-[15px] font-bold text-1">Continue learning</h2>
+            <Chip tone="blaze">In progress</Chip>
           </div>
 
-          <IgnitionCore
-            lit={lit}
-            assembled={assembled}
-            className="h-[280px] w-full sm:h-[340px] lg:flex-1"
-          />
+          <NavLink to={`/courses/${course.id}`} className="group mt-4 block">
+            <CourseArt category={course.category} className="aspect-[16/9] sm:aspect-[16/7]" />
+          </NavLink>
 
-          <div className="mt-3 grid grid-cols-3 gap-3 border-t border-[var(--hairline)] pt-4">
-            <div>
-              <div className="font-display text-xl font-bold text-1">{overall}%</div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-3">Core charge</div>
+          <div className="mt-4 flex flex-1 flex-col">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-3">
+              {course.category}
             </div>
-            <div>
-              <div className="font-display text-xl font-bold text-1">{lit.length}/5</div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-3">Pillars lit</div>
-            </div>
-            <div>
-              <div className="font-display text-xl font-bold text-1">{level.name}</div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-3">Level</div>
-            </div>
-          </div>
-        </BlazePanel>
+            <h3 className="mt-1 font-display text-[18px] font-bold leading-snug tracking-[-0.015em] text-1">
+              {course.short}
+            </h3>
 
-        {/* right column: metrics + continue + challenge */}
-        <div className="flex flex-col gap-4 lg:col-span-7">
-          <div className="grid grid-cols-3 gap-4">
-            <Stat icon={Zap} value={xp.toLocaleString()} label="Total XP" accent />
-            <Stat icon={Flame} value={`${streak}d`} label="Streak" />
-            <Stat icon={Trophy} value={level.name} label="Rank" />
-          </div>
-
-          <GlassCard shape="plate" className="p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-[15px] font-bold text-1">Continue learning</h2>
-              <Chip tone="muted">In progress</Chip>
-            </div>
-            <div className="mt-4 flex items-start gap-4">
-              <div className="hidden sm:block">
-                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-[linear-gradient(180deg,#FFB16B,#E85D16)] text-[#1a0d02]">
-                  <BookOpen size={26} />
-                </div>
+            <div className="mt-3 rounded-2xl border border-[var(--hairline)] p-3">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-3">
+                {nextModule?.title ?? 'Next up'}
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="font-display text-[15px] font-bold text-1">{activeCourse.short}</div>
-                <div className="mt-1 text-[12.5px] text-2">
-                  Next: {activeCourse.modules[0].lessons[0].title}
-                </div>
-                <div className="mt-3">
-                  <div className="mb-1.5 flex justify-between text-[11px] text-3">
-                    <span>8 of 14 lessons</span>
-                    <span className="font-mono">57%</span>
-                  </div>
-                  <Progress value={57} />
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <NavLink to={`/lesson/${activeCourse.modules[0].lessons[0].id}`}>
-                    <GlassButton iconLeft={<Play size={14} />}>Resume lesson</GlassButton>
-                  </NavLink>
-                  <NavLink to={`/courses/${activeCourse.id}`}>
-                    <GlassButton variant="secondary">Course overview</GlassButton>
-                  </NavLink>
-                </div>
+              <div className="mt-1 flex items-center gap-2 text-[13px] font-semibold text-1">
+                <Play size={13} className="shrink-0 text-accent" />
+                <span className="truncate">{nextLesson.title}</span>
+                <span className="ml-auto shrink-0 font-mono text-[10.5px] text-3">
+                  {nextLesson.minutes}m
+                </span>
               </div>
             </div>
-          </GlassCard>
 
-          <GlassCard shape="plate" className="p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-[15px] font-bold text-1">Daily challenge</h2>
-              <Chip tone="blaze">
-                {challenge.difficulty} · {challenge.minutes}m
-              </Chip>
-            </div>
             <div className="mt-4">
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-3">
-                {challenge.topic}
+              <div className="mb-1.5 flex items-center justify-between text-[11px] text-3">
+                <span>
+                  {doneCount} of {lessons.length} lessons
+                </span>
+                <span className="font-mono">{pct}%</span>
               </div>
-              <div className="mt-1 font-display text-[17px] font-bold text-1">{challenge.title}</div>
-              <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-2">
-                {challenge.statement}
-              </p>
+              <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--hairline-strong)]">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${pct}%` }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-full bg-[linear-gradient(90deg,#FFB16B,#FF8128)] shadow-[0_0_12px_rgba(255,129,40,.6)]"
+                />
+              </div>
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <NavLink to="/challenges">
-                <GlassButton iconRight={<ArrowRight size={14} />}>
-                  Solve now · +{challenge.xp} XP
-                </GlassButton>
-              </NavLink>
-              <span className="text-[11px] text-3">Proposed enhancement</span>
-            </div>
-          </GlassCard>
-        </div>
 
-        {/* five pillars */}
-        <GlassCard shape="plate" className="p-5 lg:col-span-5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-[15px] font-bold text-1">Five pillars</h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-3">
-              {LOGO_BLOCKS.length} blocks
-            </span>
-          </div>
-          <div className="mt-4 flex flex-col gap-4">
-            {pillars.map((p) => (
-              <div key={p.core} className="flex items-center gap-4">
-                <Ring value={p.value} size={50} stroke={5}>
-                  <span className="font-mono text-[11px] text-1">{Math.round(p.value)}</span>
-                </Ring>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] font-semibold text-1">{p.core}</span>
-                    <span
-                      className={cn(
-                        'font-mono text-[10px] uppercase tracking-[0.16em]',
-                        p.value >= 40 ? 'text-[#ff9d4d]' : 'text-3',
-                      )}
-                    >
-                      {p.value >= 40 ? 'lit' : 'building'}
-                    </span>
-                  </div>
-                  <div className="mt-1 text-[11.5px] text-3">{p.hint}</div>
-                </div>
+            {courseTech.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {courseTech.map((t) => (
+                  <TechTag key={t} name={t} />
+                ))}
               </div>
-            ))}
+            )}
+
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <NavLink to={`/lesson/${nextLesson.id}`}>
+                <GlassButton iconLeft={<Play size={15} />}>Resume lesson</GlassButton>
+              </NavLink>
+              <NavLink to={`/courses/${course.id}`}>
+                <GlassButton variant="secondary">Course overview</GlassButton>
+              </NavLink>
+            </div>
           </div>
-          <p className="mt-4 border-t border-[var(--hairline)] pt-3 text-[11px] leading-relaxed text-3">
-            The core is wired to your demo actions. Complete a lesson or solve a challenge and the
-            matching block lights up — at a milestone the five blocks assemble into the Fireblaze mark.
-          </p>
         </GlassCard>
 
-        {/* events */}
-        <GlassCard shape="plate" className="p-5 lg:col-span-4">
+        {/* Daily challenge */}
+        <GlassCard shape="plate" className="flex flex-col p-4 sm:p-5 lg:col-span-5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-display text-[15px] font-bold text-1">Daily challenge</h2>
+            <Chip tone={challenge.difficulty === 'Hard' ? 'blaze' : 'muted'}>
+              {challenge.difficulty}
+            </Chip>
+          </div>
+
+          <div className="mt-4 flex items-center gap-3 text-[11.5px] text-3">
+            <span className="inline-flex items-center gap-1.5">
+              <Signal size={13} /> {challenge.topic}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock size={13} /> ~{challenge.minutes} min
+            </span>
+            <span className="ml-auto inline-flex items-center gap-1.5 font-semibold text-accent">
+              <Zap size={13} /> +{challenge.xp} XP
+            </span>
+          </div>
+
+          <h3 className="mt-3.5 font-display text-[17px] font-bold leading-snug tracking-[-0.01em] text-1">
+            {challenge.title}
+          </h3>
+          <p className="mt-2 line-clamp-4 text-[12.5px] leading-relaxed text-2">
+            {challenge.statement}
+          </p>
+
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+            <GlassButton
+              onClick={() => navigate('/challenges')}
+              iconLeft={<Swords size={15} />}
+              iconRight={<ArrowRight size={15} />}
+            >
+              Start challenge
+            </GlassButton>
+            <span className="text-[11px] text-3">
+              Solved {solvedChallenges.length} of {CHALLENGES.length}
+            </span>
+          </div>
+        </GlassCard>
+      </div>
+
+      {/* ---------------------------------------- quick access + events */}
+      <div className="grid items-start gap-4 lg:grid-cols-12">
+        <GlassCard shape="plate" className="p-4 sm:p-5 lg:col-span-7">
+          <h2 className="font-display text-[15px] font-bold text-1">Quick access</h2>
+          <div className="mt-4 grid grid-cols-1 gap-2.5 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+            {QUICK.map((q) => (
+              <QuickTile key={q.label} {...q} />
+            ))}
+          </div>
+        </GlassCard>
+
+        <GlassCard shape="plate" className="p-4 sm:p-5 lg:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-[15px] font-bold text-1">Upcoming events</h2>
             <CalendarDays size={16} className="text-3" />
           </div>
+
           <div className="mt-4 flex flex-col gap-3">
-            {HACKATHONS.slice(0, 3).map((h) => (
-              <NavLink
-                key={h.id}
-                to={`/hackathons/${h.id}`}
-                className="flex items-center gap-3 rounded-2xl border border-[var(--hairline)] p-3 transition-colors hover:border-[var(--hairline-strong)]"
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--hairline)]">
-                  <Trophy size={17} className="text-[#ff9d4d]" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13.5px] font-semibold text-1">
-                    {h.season} · {h.theme}
+            {upcoming.map((h) => {
+              const date = h.timeline[0]?.date ?? h.duration
+              return (
+                <div
+                  key={h.id}
+                  className="rounded-2xl border border-[var(--hairline)] p-3.5"
+                >
+                  <NavLink to={`/hackathons/${h.id}`} className="flex items-start gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--soft-glass)]">
+                      <Trophy size={17} className="text-accent" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-3">
+                        {h.season} · {h.name}
+                      </span>
+                      <span className="mt-0.5 block text-[13.5px] font-semibold leading-snug text-1">
+                        {h.theme}
+                      </span>
+                    </span>
+                  </NavLink>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-3">
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarDays size={12} /> {date}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin size={12} /> {h.location}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Users size={12} /> {h.teamSize}
+                    </span>
                   </div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-3">
-                    {h.status === 'upcoming' ? 'Registration open' : 'Completed'} · {h.teamSize}
+
+                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <Chip tone="blaze" className="whitespace-nowrap">
+                      Registration open
+                    </Chip>
+                    <GlassButton
+                      size="sm"
+                      className="shrink-0"
+                      onClick={() => navigate(`/hackathons/${h.id}`)}
+                    >
+                      Register
+                    </GlassButton>
                   </div>
                 </div>
-                <ArrowRight size={15} className="shrink-0 text-3" />
-              </NavLink>
-            ))}
+              )
+            })}
+            {upcoming.length === 0 && (
+              <p className="rounded-2xl border border-[var(--hairline)] p-4 text-[12.5px] text-3">
+                No open registrations right now. Check the arena for the next season.
+              </p>
+            )}
           </div>
-        </GlassCard>
 
-        {/* community */}
-        <GlassCard shape="plate" className="p-5 lg:col-span-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-[15px] font-bold text-1">Community</h2>
-            <Users size={16} className="text-3" />
-          </div>
-          <div className="mt-4 flex flex-col gap-3">
-            {POSTS.slice(0, 3).map((p) => (
-              <div key={p.id} className="flex items-start gap-3">
-                <Avatar seed={p.avatarSeed} name={p.author} size={34} />
-                <div className="min-w-0">
-                  <div className="text-[13px] font-semibold text-1">{p.author}</div>
-                  <div className="truncate text-[12px] text-2">{p.title}</div>
-                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-3">
-                    {p.tag} · {p.time}
-                  </div>
-                </div>
-              </div>
-            ))}
-            <NavLink to="/community" className="mt-1">
-              <GlassButton variant="ghost" size="sm" iconRight={<ArrowRight size={14} />}>
-                Open the feed
-              </GlassButton>
-            </NavLink>
-          </div>
-        </GlassCard>
-      </div>
-
-      {/* recommended */}
-      <div>
-        <div className="flex items-end justify-between gap-4">
-          <SectionHeading eyebrow="Recommended for you" title="Next up in your path" />
-          <NavLink to="/learn">
-            <GlassButton variant="secondary" size="sm" iconRight={<ArrowRight size={14} />}>
-              Browse all
-            </GlassButton>
+          <NavLink
+            to="/hackathons"
+            className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-accent"
+          >
+            All events
+            <ArrowRight size={13} />
           </NavLink>
-        </div>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[COURSES[1], COURSES[3], COURSES[5]].map((c, i) => (
-            <motion.div
-              key={c.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06, duration: 0.4 }}
-            >
-              <CourseCard course={c} />
-            </motion.div>
-          ))}
-        </div>
+        </GlassCard>
       </div>
-
-      <GlassCard shape="plate" className="flex flex-wrap items-center justify-between gap-4 p-5">
-        <div className="flex items-center gap-3">
-          <Sparkles size={18} className="text-[#ff9d4d]" />
-          <p className="max-w-xl text-[12.5px] text-2">
-            Everything on this screen is a functional prototype running on clearly-labelled demo data.
-            No Fireblaze credentials, private systems or official statistics are used.
-          </p>
-        </div>
-        <NavLink to="/presentation">
-          <GlassButton variant="secondary" size="sm">
-            See the case study
-          </GlassButton>
-        </NavLink>
-      </GlassCard>
     </div>
   )
 }

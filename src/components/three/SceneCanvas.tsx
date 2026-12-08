@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Canvas, type CanvasProps } from '@react-three/fiber'
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei'
 import { cn } from '@/lib/cn'
-import { useTheme } from '@/store/theme'
 
 type Props = {
   children: ReactNode
@@ -29,7 +28,6 @@ export function SceneCanvas({
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
   const [dpr, setDpr] = useState(1)
-  const theme = useTheme((s) => s.theme)
 
   useEffect(() => {
     setDpr(Math.min(window.devicePixelRatio || 1, 2))
@@ -67,12 +65,6 @@ export function SceneCanvas({
       <span className="sr-only">
         Interactive 3D scene. A text description accompanies every visual.
       </span>
-      {theme === 'crystal' && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,transparent,rgba(255,245,236,.35))]"
-        />
-      )}
     </div>
   )
 }

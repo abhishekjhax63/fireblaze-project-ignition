@@ -191,7 +191,7 @@ export default function Learn() {
           title="Find the path that fits you"
           sub="Verified Fireblaze AI School programs plus self-paced options, organised by discipline, difficulty and time commitment."
         />
-        <NavLink to="/dashboard">
+        <NavLink to="/">
           <GlassButton variant="secondary" size="sm">
             Back to dashboard
           </GlassButton>

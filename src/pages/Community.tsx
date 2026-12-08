@@ -220,13 +220,13 @@ export default function Community() {
         <div className="flex flex-col gap-5">
           <GlassCard className="p-5">
             <div className="flex items-center gap-2">
-              <TrendingUp size={16} className="text-[#ff9d4d]" />
+              <TrendingUp size={16} className="text-accent" />
               <h2 className="font-display text-[15px] font-bold text-1">Communities</h2>
             </div>
             <div className="mt-4 flex flex-col gap-3">
               {COMMUNITY_GROUPS.map((g) => (
                 <div key={g.id} className="flex items-center gap-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] text-[#ff9d4d]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] text-accent">
                     <Users size={16} />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -243,7 +243,7 @@ export default function Community() {
 
           <GlassCard className="p-5">
             <div className="flex items-center gap-2">
-              <Shield size={16} className="text-[#ff9d4d]" />
+              <Shield size={16} className="text-accent" />
               <h2 className="font-display text-[15px] font-bold text-1">Community guidelines</h2>
             </div>
             <ul className="mt-3.5 flex flex-col gap-2.5 text-[12.5px] leading-relaxed text-2">
@@ -263,7 +263,7 @@ export default function Community() {
 
           <GlassCard className="p-5">
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-[#ff9d4d]" />
+              <Sparkles size={16} className="text-accent" />
               <span className="text-[12.5px] text-2">
                 Every post, author and metric here is sample content created for the prototype.
               </span>
@@ -291,7 +291,7 @@ function ActionButton({
       onClick={onClick}
       className={cn(
         'inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-[12.5px] font-semibold transition-colors',
-        active ? 'text-[#ff9d4d]' : 'text-2 hover:text-1 hover:bg-[var(--glass-bg)]',
+        active ? 'text-accent' : 'text-2 hover:text-1 hover:bg-[var(--glass-bg)]',
       )}
     >
       {icon}

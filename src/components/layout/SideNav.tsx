@@ -1,8 +1,10 @@
 import { NavLink } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { Flame } from 'lucide-react'
 import { FireblazeMark } from '@/components/brand/FireblazeLogo'
 import { NAV } from './nav'
 import { useApp } from '@/store/app'
+import { useMediaQuery } from '@/lib/useMediaQuery'
 import { LEVELS } from '@/lib/brand'
 import { Progress } from '@/components/ui/primitives'
 import { cn } from '@/lib/cn'
@@ -18,6 +20,7 @@ function levelFor(xp: number) {
 
 export function SideNav() {
   const { xp, streak } = useApp()
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
   const lvl = levelFor(xp)
   const groups: { key: string; label: string }[] = [
     { key: 'primary', label: 'Platform' },
@@ -28,7 +31,13 @@ export function SideNav() {
   return (
     <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-6 border-r border-[var(--hairline)] px-4 py-6 lg:flex">
       <NavLink to="/" className="flex items-center gap-3 px-2" aria-label="Fireblaze home">
-        <FireblazeMark size={38} />
+        {isDesktop ? (
+          <motion.span layoutId="fireblaze-emblem" className="grid place-items-center">
+            <FireblazeMark size={38} />
+          </motion.span>
+        ) : (
+          <FireblazeMark size={38} />
+        )}
         <span className="flex flex-col leading-none">
           <span className="font-display text-[15px] font-bold tracking-[0.14em] text-1">
             FIREBLAZE
@@ -69,7 +78,7 @@ export function SideNav() {
                         <Icon
                           size={17}
                           strokeWidth={isActive ? 2.3 : 1.9}
-                          className={isActive ? 'text-[#ff9d4d]' : 'text-3 group-hover:text-2'}
+                          className={isActive ? 'text-accent' : 'text-3 group-hover:text-2'}
                         />
                         {item.label}
                       </>
@@ -85,7 +94,7 @@ export function SideNav() {
       <div className="glass edge-light rounded-2xl p-3.5">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-3">Level</span>
-          <span className="font-display text-[13px] font-bold text-[#ff9d4d]">
+          <span className="font-display text-[13px] font-bold text-accent">
             {LEVELS[lvl.idx].name}
           </span>
         </div>
@@ -94,7 +103,7 @@ export function SideNav() {
         </div>
         <div className="mt-2.5 flex items-center justify-between text-[11px] text-2">
           <span className="font-mono">{xp.toLocaleString()} XP</span>
-          <span className="inline-flex items-center gap-1 text-[#ff9d4d]">
+          <span className="inline-flex items-center gap-1 text-accent">
             <Flame size={12} /> {streak}d
           </span>
         </div>

@@ -98,7 +98,7 @@ const initial = {
   xp: 2480,
   streak: 12,
   lastActive: new Date().toISOString(),
-  completedLessons: [] as string[],
+  completedLessons: ['pgp-ds-1', 'pgp-ds-2', 'pgp-ds-3', 'pgp-ds-4'] as string[],
   solvedChallenges: ['c1', 'c2'] as string[],
   saved: [] as string[],
   liked: [] as string[],

@@ -85,7 +85,7 @@ export function Chip({
   const tones = {
     default: 'bg-[var(--glass-bg)] text-2 border-[var(--glass-border)]',
     blaze:
-      'bg-[linear-gradient(180deg,rgba(255,177,107,.2),rgba(232,93,22,.14))] text-[#ffc08a] border-[rgba(255,129,40,.34)]',
+      'bg-[linear-gradient(180deg,rgba(255,177,107,.22),rgba(232,93,22,.12))] text-[var(--accent-ink)] border-[rgba(255,129,40,.34)]',
     outline: 'bg-transparent text-2 border-[var(--hairline-strong)]',
     muted: 'bg-[var(--hairline)] text-3 border-transparent',
   }
@@ -105,7 +105,7 @@ export function Chip({
 /** Clearly-labelled marker for prototype / sample data (no fabricated claims). */
 export function SampleBadge({ label = 'Sample data' }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(255,129,40,.3)] bg-[rgba(255,129,40,.1)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ffb16b]">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(255,129,40,.3)] bg-[rgba(255,129,40,.1)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-ink)]">
       {label}
     </span>
   )
@@ -235,7 +235,7 @@ export function SectionHeading({
       {eyebrow && (
         <div
           className={cn(
-            'mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-[#ff8128]',
+            'mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-[var(--accent-ink)]',
             align === 'center' && 'justify-center',
           )}
         >

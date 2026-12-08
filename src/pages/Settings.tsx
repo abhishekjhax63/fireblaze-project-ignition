@@ -2,26 +2,21 @@ import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  Moon,
-  Sun,
   Download,
   RotateCcw,
   Bell,
   Sparkles,
   ArrowRight,
-  Palette,
   Smartphone,
-  CheckCircle2,
   ExternalLink,
 } from 'lucide-react'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { GlassCard, SampleBadge, SectionHeading } from '@/components/ui/primitives'
 import { Toggle } from '@/components/ui/form'
 import { Sheet } from '@/components/ui/Modal'
-import { useTheme, type ThemeName } from '@/store/theme'
+import { useTheme } from '@/store/theme'
 import { useApp } from '@/store/app'
 import { CREATOR, DISCLAIMER } from '@/lib/brand'
-import { cn } from '@/lib/cn'
 
 type InstallEvent = Event & { prompt: () => Promise<void> }
 
@@ -44,23 +39,8 @@ function useInstallPrompt() {
   }
 }
 
-const THEMES: { id: ThemeName; label: string; blurb: string; swatch: string[] }[] = [
-  {
-    id: 'obsidian',
-    label: 'Obsidian',
-    blurb: 'Dark, cinematic, ember-lit.',
-    swatch: ['#0a0a0b', '#171717', '#FF8128'],
-  },
-  {
-    id: 'crystal',
-    label: 'Crystal',
-    blurb: 'Bright, airy, daylight-ready.',
-    swatch: ['#fdf7f1', '#ffffff', '#E85D16'],
-  },
-]
-
 export default function Settings() {
-  const { theme, setTheme, reducedMotion, setReducedMotion } = useTheme()
+  const { reducedMotion, setReducedMotion } = useTheme()
   const { notifications, updateNotifications, resetDemo, xp, streak, completedLessons, solvedChallenges } =
     useApp()
   const install = useInstallPrompt()
@@ -77,53 +57,17 @@ export default function Settings() {
         <SampleBadge label="Local preferences" />
       </div>
 
-      {/* appearance */}
+      {/* display & motion — Fireblaze OS uses one permanent theme (spec §1) */}
       <GlassCard className="p-5 sm:p-6">
         <div className="flex items-center gap-2">
-          <Palette size={16} className="text-[#ff9d4d]" />
-          <h2 className="font-display text-[15px] font-bold text-1">Appearance</h2>
+          <Sparkles size={16} className="text-accent" />
+          <h2 className="font-display text-[15px] font-bold text-1">Display &amp; motion</h2>
         </div>
-        <p className="mt-1.5 text-[12.5px] text-2">Two themes designed independently — not a simple inversion.</p>
+        <p className="mt-1.5 text-[12.5px] text-2">
+          Fireblaze OS uses a single, permanent warm-ivory theme across the whole application.
+        </p>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {THEMES.map((t) => {
-            const on = theme === t.id
-            return (
-              <button
-                key={t.id}
-                onClick={() => setTheme(t.id)}
-                className={cn(
-                  'flex items-center gap-4 rounded-2xl border p-4 text-left transition-colors',
-                  on ? 'border-[rgba(255,129,40,.5)] bg-[rgba(255,129,40,.06)]' : 'border-[var(--hairline)] hover:border-[var(--hairline-strong)]',
-                )}
-              >
-                <span className="flex -space-x-2">
-                  {t.swatch.map((c) => (
-                    <span
-                      key={c}
-                      className="h-9 w-9 rounded-full border border-[var(--hairline-strong)]"
-                      style={{ background: c }}
-                    />
-                  ))}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="text-[13.5px] font-semibold text-1">{t.label}</span>
-                    {t.id === 'obsidian' ? (
-                      <Moon size={13} className="text-3" />
-                    ) : (
-                      <Sun size={13} className="text-3" />
-                    )}
-                  </span>
-                  <span className="mt-0.5 block text-[11.5px] text-3">{t.blurb}</span>
-                </span>
-                {on && <CheckCircle2 size={18} className="shrink-0 text-[#ff9d4d]" />}
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="mt-2 border-t border-[var(--hairline)] pt-2">
+        <div className="mt-3 border-t border-[var(--hairline)] pt-2">
           <Toggle
             id="reduce-motion"
             checked={reducedMotion}
@@ -137,7 +81,7 @@ export default function Settings() {
       {/* notifications */}
       <GlassCard className="p-5 sm:p-6">
         <div className="flex items-center gap-2">
-          <Bell size={16} className="text-[#ff9d4d]" />
+          <Bell size={16} className="text-accent" />
           <h2 className="font-display text-[15px] font-bold text-1">Notifications</h2>
         </div>
         <p className="mt-1.5 text-[12.5px] text-2">
@@ -178,7 +122,7 @@ export default function Settings() {
       {/* app / PWA */}
       <GlassCard className="p-5 sm:p-6">
         <div className="flex items-center gap-2">
-          <Smartphone size={16} className="text-[#ff9d4d]" />
+          <Smartphone size={16} className="text-accent" />
           <h2 className="font-display text-[15px] font-bold text-1">Install as an app</h2>
         </div>
         <p className="mt-1.5 text-[12.5px] leading-relaxed text-2">
@@ -264,7 +208,7 @@ export default function Settings() {
       />
 
       <div className="flex items-center gap-2 text-[11.5px] text-3">
-        <Sparkles size={13} className="text-[#ff9d4d]" />
+        <Sparkles size={13} className="text-accent" />
         All preferences stay on your device — no account required.
       </div>
     </div>

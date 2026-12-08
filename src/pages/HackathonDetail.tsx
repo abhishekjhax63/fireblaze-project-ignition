@@ -111,7 +111,7 @@ export default function HackathonDetail() {
           {/* problem */}
           <GlassCard className="p-5">
             <div className="flex items-center gap-2">
-              <ScrollText size={16} className="text-[#ff9d4d]" />
+              <ScrollText size={16} className="text-accent" />
               <h2 className="font-display text-[15px] font-bold text-1">The brief</h2>
             </div>
             <p className="mt-3 whitespace-pre-line text-[13.5px] leading-relaxed text-2">
@@ -161,7 +161,7 @@ export default function HackathonDetail() {
           {/* rules */}
           <GlassCard className="p-5">
             <div className="flex items-center gap-2">
-              <ListChecks size={16} className="text-[#ff9d4d]" />
+              <ListChecks size={16} className="text-accent" />
               <h2 className="font-display text-[15px] font-bold text-1">Rules</h2>
             </div>
             <ul className="mt-3.5 flex flex-col gap-2.5">
@@ -215,7 +215,7 @@ export default function HackathonDetail() {
                         className="flex items-center gap-3 rounded-2xl border border-[var(--hairline)] p-3"
                       >
                         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--hairline)]">
-                          <Users size={16} className="text-[#ff9d4d]" />
+                          <Users size={16} className="text-accent" />
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-[13px] font-semibold text-1">{t.name}</div>
@@ -266,7 +266,7 @@ export default function HackathonDetail() {
                       </span>
                       <span className="flex-1 truncate text-[13px] font-semibold text-1">{m}</span>
                       {i === 0 && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#ff9d4d]">
+                        <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-accent">
                           <Crown size={11} /> Captain
                         </span>
                       )}
@@ -378,7 +378,7 @@ export default function HackathonDetail() {
                   className="rounded-2xl border border-[rgba(255,129,40,.3)] bg-[rgba(255,129,40,.08)] p-4"
                 >
                   <div className="flex items-center gap-2 text-[13px] font-semibold text-1">
-                    <Rocket size={15} className="text-[#ff9d4d]" />
+                    <Rocket size={15} className="text-accent" />
                     {submission.status === 'submitted' ? 'Entry staged' : 'Draft saved'}
                   </div>
                   <div className="mt-2 text-[12.5px] text-2">
@@ -395,10 +395,10 @@ export default function HackathonDetail() {
 
           <GlassCard className="p-5">
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-[#ff9d4d]" />
+              <Sparkles size={16} className="text-accent" />
               <span className="text-[12.5px] text-2">
                 You currently hold{' '}
-                <span className="font-semibold text-[#ff9d4d]">{xp.toLocaleString()} XP</span>. Demo
+                <span className="font-semibold text-accent">{xp.toLocaleString()} XP</span>. Demo
                 gamification only.
               </span>
             </div>

@@ -2,11 +2,10 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { SplashSequence, shouldPlaySplash } from '@/components/brand/SplashSequence'
-import { useTheme, applyTheme } from '@/store/theme'
+import { useTheme, applyMotionPreference } from '@/store/theme'
 import { FireblazeMark } from '@/components/brand/FireblazeLogo'
 
 /* ---- page-level code splitting ---- */
-const Landing = lazy(() => import('@/pages/Landing'))
 const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const Learn = lazy(() => import('@/pages/Learn'))
 const CourseDetail = lazy(() => import('@/pages/CourseDetail'))
@@ -31,25 +30,20 @@ function RouteFallback() {
         <div className="animate-pulse-glow">
           <FireblazeMark size={44} />
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-3">Igniting…</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-3">Loading…</span>
       </div>
     </div>
   )
 }
 
 export default function App() {
-  const theme = useTheme((s) => s.theme)
   const reducedMotion = useTheme((s) => s.reducedMotion)
   const { pathname } = useLocation()
   const [splash, setSplash] = useState(false)
 
-  useEffect(() => applyTheme(theme), [theme])
+  useEffect(() => applyMotionPreference(reducedMotion), [reducedMotion])
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-reduce-motion', reducedMotion ? 'true' : 'false')
-  }, [reducedMotion])
-
-  // first visit per session, public landing only
+  // signature opening animation — first visit per session, at the app root
   useEffect(() => {
     if (pathname === '/' && shouldPlaySplash()) setSplash(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -65,9 +59,9 @@ export default function App() {
       {splash && <SplashSequence onDone={() => setSplash(false)} />}
       <Suspense fallback={<RouteFallback />}>
         <Routes>
-          <Route path="/" element={<Landing />} />
           <Route element={<AppShell />}>
-            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Navigate to="/" replace />} />
             <Route path="/learn" element={<Learn />} />
             <Route path="/courses/:id" element={<CourseDetail />} />
             <Route path="/lesson/:id" element={<Lesson />} />
@@ -82,7 +76,7 @@ export default function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/presentation" element={<Presentation />} />
-            <Route path="/login" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/login" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

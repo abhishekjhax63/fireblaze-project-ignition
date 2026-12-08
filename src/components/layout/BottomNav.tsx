@@ -28,7 +28,7 @@ export function BottomNav() {
         />
 
         {DOCK_ITEMS.map((item) => {
-          const active = pathname.startsWith(item.to)
+          const active = item.to === '/' ? pathname === '/' : pathname.startsWith(item.to)
           const Icon = item.icon
           return (
             <NavLink
@@ -63,7 +63,7 @@ export function BottomNav() {
                 <Icon
                   size={21}
                   strokeWidth={active ? 2.4 : 1.9}
-                  className={cn('transition-colors', active ? 'text-[#ff9d4d]' : 'text-3')}
+                  className={cn('transition-colors', active ? 'text-accent' : 'text-3')}
                 />
               </motion.span>
 

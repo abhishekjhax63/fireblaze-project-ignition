@@ -4,15 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        blaze: '#FF8128',
-        ember: '#E85D16',
-        gold: '#FFB16B',
-        obsidian: '#101010',
-        carbon: '#171717',
-        crystal: '#FFF5EC',
+        /* FIREBLAZE OS — one permanent warm-ivory palette (spec §2) */
+        blaze: '#FF8126',
+        ember: '#F45116',
+        amber: '#FFB16B',
+        ink: '#211C19',
+        muted: '#786B62',
+        ivory: '#FFF6ED',
+        surface: '#FFFFFF',
+        glass: '#FFE3CC',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'Sora', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Sora', 'system-ui', 'sans-serif'],
         sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },

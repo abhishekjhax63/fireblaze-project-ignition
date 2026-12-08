@@ -167,13 +167,13 @@ export default function CourseDetail() {
         <div className="grid gap-5 lg:grid-cols-2">
           <GlassCard className="p-6">
             <div className="flex items-center gap-2">
-              <Target size={16} className="text-[#ff9d4d]" />
+              <Target size={16} className="text-accent" />
               <h2 className="font-display text-[15px] font-bold text-1">What you&apos;ll be able to do</h2>
             </div>
             <ul className="mt-4 flex flex-col gap-3">
               {course.outcomes.map((o) => (
                 <li key={o} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-2">
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#ff9d4d]" />
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-accent" />
                   {o}
                 </li>
               ))}
@@ -183,7 +183,7 @@ export default function CourseDetail() {
           <div className="flex flex-col gap-5">
             <GlassCard className="p-6">
               <div className="flex items-center gap-2">
-                <Briefcase size={16} className="text-[#ff9d4d]" />
+                <Briefcase size={16} className="text-accent" />
                 <h2 className="font-display text-[15px] font-bold text-1">Roles this leads to</h2>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -196,7 +196,7 @@ export default function CourseDetail() {
             </GlassCard>
             <GlassCard className="p-6">
               <div className="flex items-center gap-2">
-                <Sparkles size={16} className="text-[#ff9d4d]" />
+                <Sparkles size={16} className="text-accent" />
                 <h2 className="font-display text-[15px] font-bold text-1">Instructor information</h2>
               </div>
               <p className="mt-3 text-[13px] leading-relaxed text-2">
@@ -208,7 +208,7 @@ export default function CourseDetail() {
                 href="https://fireblazeaischool.in/courses/"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#ff9d4d]"
+                className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold text-accent"
               >
                 Official program page <ArrowRight size={13} />
               </a>
@@ -247,7 +247,7 @@ export default function CourseDetail() {
                           {mi + 1}.{li + 1}
                         </span>
                         {isDone ? (
-                          <CheckCircle2 size={16} className="shrink-0 text-[#ff9d4d]" />
+                          <CheckCircle2 size={16} className="shrink-0 text-accent" />
                         ) : (
                           <Circle size={16} className="shrink-0 text-3" />
                         )}

@@ -902,6 +902,19 @@ export const EVENT_TYPES = [
 ]
 
 /* ------------------------------------------------------------
+   College leaderboard — clearly-labelled sample standings.
+   Never presented as an official Fireblaze ranking.
+   ------------------------------------------------------------ */
+export type Standing = { rank: number; name: string; college: string; xp: number }
+
+export const LEADERBOARD: Standing[] = [
+  { rank: 1, name: 'Ishita Rane', college: 'Fireblaze · Nagpur', xp: 8420 },
+  { rank: 2, name: 'Rohan Deshmukh', college: 'Sample · Pune', xp: 7910 },
+  { rank: 3, name: 'Sneha Kulkarni', college: 'Fireblaze · Nagpur', xp: 7330 },
+  { rank: 4, name: 'Arjun Nair', college: 'Sample · Kochi', xp: 6980 },
+]
+
+/* ------------------------------------------------------------
    Achievements — proposed reward ladder
    ------------------------------------------------------------ */
 export type Achievement = {

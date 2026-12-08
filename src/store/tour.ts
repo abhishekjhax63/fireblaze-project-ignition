@@ -5,8 +5,8 @@ export type TourStop = { path: string; title: string; blurb: string }
 /** Guided product tour used by the Executive Presentation Mode. */
 export const TOUR_STOPS: TourStop[] = [
   {
-    path: '/dashboard',
-    title: 'The Ignition Dashboard',
+    path: '/',
+    title: 'The Fireblaze Dashboard',
     blurb: 'A student home that reacts to real progress through the signature Ignition Core.',
   },
   {

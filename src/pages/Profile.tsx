@@ -182,11 +182,11 @@ export default function Profile() {
                     {LEVELS[lvl.idx].material}
                   </div>
                   <div className="mt-2 flex items-center gap-3 text-[12.5px] text-2">
-                    <span className="inline-flex items-center gap-1 text-[#ff9d4d]">
+                    <span className="inline-flex items-center gap-1 text-accent">
                       <Zap size={13} /> {xp.toLocaleString()} XP
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Flame size={13} className="text-[#ff9d4d]" /> {streak}d
+                      <Flame size={13} className="text-accent" /> {streak}d
                     </span>
                   </div>
                 </div>
@@ -212,7 +212,7 @@ export default function Profile() {
                 const Icon = s.icon
                 return (
                   <GlassCard key={s.label} className="p-4">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--hairline)] text-[#ff9d4d]">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--hairline)] text-accent">
                       <Icon size={16} />
                     </span>
                     <div className="mt-3 font-display text-2xl font-bold text-1">{s.value}</div>
@@ -293,7 +293,7 @@ export default function Profile() {
           </div>
 
           <div className="mt-4 flex items-start gap-2 text-[11.5px] leading-relaxed text-3">
-            <Sparkles size={13} className="mt-0.5 shrink-0 text-[#ff9d4d]" />
+            <Sparkles size={13} className="mt-0.5 shrink-0 text-accent" />
             Profile edits are kept in your browser only — no Fireblaze account, credentials or personal
             data is sent anywhere.
           </div>

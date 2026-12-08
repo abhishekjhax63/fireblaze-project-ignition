@@ -262,7 +262,7 @@ export default function Achievements() {
 
           <div>
             <div className="flex items-center gap-2">
-              <Award size={16} className="text-[#ff9d4d]" />
+              <Award size={16} className="text-accent" />
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-3">
                 Current standing
               </span>
@@ -273,7 +273,7 @@ export default function Achievements() {
             {lvl.next ? (
               <p className="mt-1.5 text-[13.5px] text-2">
                 {(lvl.next.min - xp).toLocaleString()} XP to reach{' '}
-                <span className="font-semibold text-[#ff9d4d]">{lvl.next.name}</span>.
+                <span className="font-semibold text-accent">{lvl.next.name}</span>.
               </p>
             ) : (
               <p className="mt-1.5 text-[13.5px] text-2">You have reached the highest tier.</p>
@@ -361,7 +361,7 @@ export default function Achievements() {
       </div>
 
       <GlassCard className="flex flex-wrap items-center gap-3 p-5">
-        <Sparkles size={18} className="shrink-0 text-[#ff9d4d]" />
+        <Sparkles size={18} className="shrink-0 text-accent" />
         <p className="max-w-2xl text-[12.5px] leading-relaxed text-2">
           The entire reward system is a <span className="font-semibold text-1">proposed</span> concept.
           Badge unlocks here are demo interactions on sample data and are not an official Fireblaze

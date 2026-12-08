@@ -166,13 +166,13 @@ export default function Presentation() {
 
           <GlassCard className="p-5">
             <div className="flex items-center gap-2">
-              <Circle size={16} className="text-[#ff9d4d]" />
+              <Circle size={16} className="text-accent" />
               <h3 className="font-display text-[15px] font-bold text-1">Proposed — this concept</h3>
             </div>
             <ul className="mt-4 flex flex-col gap-2.5">
               {PROPOSED.map((p) => (
                 <li key={p} className="flex items-start gap-2.5 text-[13px] text-2">
-                  <Sparkles size={15} className="mt-0.5 shrink-0 text-[#ff9d4d]" />
+                  <Sparkles size={15} className="mt-0.5 shrink-0 text-accent" />
                   {p}
                 </li>
               ))}
@@ -187,7 +187,7 @@ export default function Presentation() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
             <GlassCard key={f.title} className="p-5">
-              <Compass size={18} className="text-[#ff9d4d]" />
+              <Compass size={18} className="text-accent" />
               <h3 className="mt-3 font-display text-[14.5px] font-bold text-1">{f.title}</h3>
               <p className="mt-1.5 text-[12px] leading-relaxed text-2">{f.body}</p>
             </GlassCard>
@@ -210,7 +210,7 @@ export default function Presentation() {
               onClick={() => stop(i)}
               className="glass edge-light group flex items-center gap-3 rounded-2xl p-4 text-left transition-[transform,border-color] hover:-translate-y-0.5 hover:border-[var(--hairline-strong)]"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] font-mono text-[12px] text-[#ff9d4d]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--hairline)] font-mono text-[12px] text-accent">
                 {i + 1}
               </span>
               <span className="min-w-0 flex-1">
@@ -226,7 +226,7 @@ export default function Presentation() {
       {/* honesty + scale */}
       <GlassCard className="p-5 sm:p-6">
         <div className="flex items-center gap-2">
-          <Target size={16} className="text-[#ff9d4d]" />
+          <Target size={16} className="text-accent" />
           <h2 className="font-display text-[15px] font-bold text-1">Honesty &amp; boundaries</h2>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -275,7 +275,7 @@ export default function Presentation() {
               GitHub
             </GlassButton>
           </a>
-          <NavLink to="/dashboard">
+          <NavLink to="/">
             <GlassButton size="sm" iconRight={<ArrowRight size={14} />}>
               Enter the product
             </GlassButton>
